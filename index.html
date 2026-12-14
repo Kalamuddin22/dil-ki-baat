@@ -1,271 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dil Ki Baat - Shayari &amp; Status</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: Arial, sans-serif;
-      background: #141013;
-      color: #f5efe6;
-      margin: 0;
-      padding: 20px;
-      line-height: 1.65;
-    }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      background: #1e171c;
-      border: 1px solid #3a2b33;
-      border-radius: 12px;
-      padding: 24px;
-    }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .badge {
-      background: #2c1f27;
-      color: #e6be7a;
-      padding: 5px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-    }
-    select {
-      background: #141013;
-      color: #f5efe6;
-      border: 1px solid #6b5260;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 14px;
-      max-width: 100%;
-    }
-    h1 { color: #e6be7a; margin-top: 6px; margin-bottom: 10px; }
-    h2 {
-      color: #f0c987;
-      border-bottom: 1px solid #3a2b33;
-      padding-bottom: 6px;
-      margin-top: 24px;
-    }
-    p, footer { overflow-wrap: anywhere; }
-    footer {
-      margin-top: 28px;
-      font-size: 13px;
-      color: #c8bdb2;
-      border-top: 1px solid #3a2b33;
-      padding-top: 14px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dil Ki Baat - Shayari &amp; Status</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#141013;color:#f5efe6;margin:0;padding:20px;line-height:1.65}
+.container{max-width:820px;margin:0 auto;background:#1e171c;border:1px solid #3a2b33;border-radius:12px;padding:24px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.badge{background:#2c1f27;color:#e6be7a;padding:5px 12px;border-radius:6px;font-size:13px}
+select{background:#141013;color:#f5efe6;border:1px solid #6b5260;border-radius:6px;padding:8px 12px;font-size:14px;max-width:100%}
+h1{color:#e6be7a;margin-top:6px;margin-bottom:10px}
+h2{color:#f0c987;border-bottom:1px solid #3a2b33;padding-bottom:6px;margin-top:24px}
+p,footer{overflow-wrap:anywhere}
+footer{margin-top:28px;font-size:13px;color:#c8bdb2;border-top:1px solid #3a2b33;padding-top:14px}
+</style>
 </head>
 <body>
-  <div class="container" id="pageBox">
-    <div class="top-bar">
-      <div class="badge" id="t-badge">Official App Page</div>
-      <div>
-        <label for="langSelect" id="t-label" style="color:#e6be7a;font-weight:bold;margin-right:6px;">Language:</label>
-        <select id="langSelect" onchange="setAppLang(this.value)">
-          <option value="en" selected>English</option>
-          <option value="hi">हिन्दी (Hindi)</option>
-          <option value="bn">বাংলা (Bengali)</option>
-          <option value="mr">मराठी (Marathi)</option>
-          <option value="te">తెలుగు (Telugu)</option>
-          <option value="ta">தமிழ் (Tamil)</option>
-          <option value="gu">ગુજરાતી (Gujarati)</option>
-          <option value="kn">ಕನ್ನಡ (Kannada)</option>
-          <option value="ml">മലയാളം (Malayalam)</option>
-          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-          <option value="or">ଓଡ଼ିଆ (Odia)</option>
-          <option value="as">অসমীয়া (Assamese)</option>
-          <option value="ur">اردو (Urdu)</option>
-          <option value="ar">العربية (Arabic)</option>
-          <option value="es">Español (Spanish)</option>
-          <option value="fr">Français (French)</option>
-          <option value="de">Deutsch (German)</option>
-          <option value="pt">Português (Portuguese)</option>
-          <option value="ru">Русский (Russian)</option>
-          <option value="ja">日本語 (Japanese)</option>
-          <option value="zh">中文 (Chinese)</option>
-          <option value="id">Bahasa Indonesia</option>
-          <option value="tr">Türkçe (Turkish)</option>
-        </select>
-      </div>
-    </div>
-
-    <h1 id="t-title">Dil Ki Baat</h1>
-    <p id="t-intro">Dil Ki Baat is a reading and shayari platform where users can read thoughtful shayari and status across languages and regions.</p>
-
-    <h2 id="t-about-h">About &amp; Services</h2>
-    <p id="t-about-p">Through this platform, users get curated shayari collections, comfortable reading modes, and access to digital subscription or membership plans where available.</p>
-
-    <h2 id="t-priv-h">Privacy Policy</h2>
-    <p id="t-priv-p">We respect your privacy. Basic technical details and membership status are used only to operate the service, improve user experience, and provide support. We do not sell user personal data to third parties without permission.</p>
-
-    <h2 id="t-terms-h">Terms &amp; Conditions</h2>
-    <p id="t-terms-p">Users must comply with applicable local laws in their country while using the app and website. The app and its content are provided for personal reading and entertainment, and unauthorized copying or republication is not permitted.</p>
-
-    <h2 id="t-ref-h">Refund &amp; Cancellation Policy</h2>
-    <p id="t-ref-p">Cancellation and refund terms for digital subscriptions and in-app plans follow applicable platform rules and payment terms. For assistance, please contact us using the details below.</p>
-
-    <h2 id="t-con-h">Contact Us</h2>
-    <p id="t-con-p">App Name: Dil Ki Baat<br />Support Email: Rk00ansari@gmail.com</p>
-
-    <footer id="t-foot">&copy; 2026 Dil Ki Baat. All rights reserved.</footer>
-  </div>
-
-  <script>
-    function setAppLang(code) {
-      var box = document.getElementById("pageBox");
-      if (box) {
-        box.setAttribute("dir", (code === "ur" || code === "ar") ? "rtl" : "ltr");
-      }
-
-      var badge = "Official App Page";
-      var label = "Language:";
-      var title = "Dil Ki Baat";
-      var intro = "Dil Ki Baat is a reading and shayari platform where users can read thoughtful shayari and status across languages and regions.";
-      var aboutH = "About & Services";
-      var aboutP = "Through this platform, users get curated shayari collections, comfortable reading modes, and access to digital subscription or membership plans where available.";
-      var privH = "Privacy Policy";
-      var privP = "We respect your privacy. Basic technical details and membership status are used only to operate the service, improve user experience, and provide support. We do not sell user personal data to third parties without permission.";
-      var termsH = "Terms & Conditions";
-      var termsP = "Users must comply with applicable local laws in their country while using the app and website. The app and its content are provided for personal reading and entertainment, and unauthorized copying or republication is not permitted.";
-      var refH = "Refund & Cancellation Policy";
-      var refP = "Cancellation and refund terms for digital subscriptions and in-app plans follow applicable platform rules and payment terms. For assistance, please contact us using the details below.";
-      var conH = "Contact Us";
-      var conP = "App Name: Dil Ki Baat\nSupport Email: Rk00ansari@gmail.com";
-      var foot = "© 2026 Dil Ki Baat. All rights reserved.";
-
-      if (code === "hi") {
-        badge = "आधिकारिक ऐप पेज"; label = "भाषा:"; title = "दिल की बात";
-        intro = "दिल की बात एक रीडिंग और शायरी प्लेटफॉर्म है, जहाँ यूज़र्स अलग-अलग भाषाओं और क्षेत्रों में शायरी और स्टेटस पढ़ सकते हैं।";
-        aboutH = "हमारे बारे में और सेवाएं";
-        aboutP = "इस प्लेटफॉर्म के माध्यम से यूज़र्स को चुनिंदा शायरी संग्रह, पढ़ने के आरामदायक मोड और डिजिटल सब्सक्रिप्शन या मेंबरशिप की सुविधा मिलती है।";
-        privH = "गोपनीयता नीति";
-        privP = "हम आपकी गोपनीयता का सम्मान करते हैं। सेवा चलाने, अनुभव बेहतर बनाने और सहायता देने के लिए केवल आवश्यक तकनीकी जानकारी और मेंबरशिप स्थिति का उपयोग किया जाता है। बिना अनुमति किसी तीसरे पक्ष को व्यक्तिगत डेटा नहीं बेचा जाता।";
-        termsH = "नियम और शर्तें";
-        termsP = "ऐप और वेबसाइट का उपयोग करते समय यूज़र्स को अपने देश के लागू स्थानीय नियमों का पालन करना होगा। सामग्री केवल व्यक्तिगत पढ़ने और मनोरंजन के लिए है, बिना अनुमति नकल या दोबारा प्रकाशन मान्य नहीं है।";
-        refH = "रिफंड और कैंसिलेशन नीति";
-        refP = "डिजिटल सब्सक्रिप्शन और इन-ऐप प्लान के लिए कैंसिलेशन और रिफंड की शर्तें लागू प्लेटफॉर्म नियमों और भुगतान शर्तों के अनुसार होती हैं। सहायता के लिए नीचे संपर्क करें।";
-        conH = "संपर्क करें"; conP = "ऐप का नाम: दिल की बात (Dil Ki Baat)\nसपोर्ट ईमेल: Rk00ansari@gmail.com";
-        foot = "© 2026 दिल की बात। सर्वाधिकार सुरक्षित।";
-      } else if (code === "bn") {
-        badge = "অফিসিয়াল অ্যাপ পেজ"; label = "ভাষা:"; title = "Dil Ki Baat";
-        intro = "Dil Ki Baat একটি রিডিং ও শায়ারি প্ল্যাটফর্ম, যেখানে ব্যবহারকারীরা বিভিন্ন ভাষা ও অঞ্চলের শায়ারি এবং স্ট্যাটাস পড়তে পারেন।";
-        aboutH = "পরিচিতি ও সেবাসমূহ";
-        aboutP = "এই প্ল্যাটফর্মের মাধ্যমে ব্যবহারকারীরা নির্বাচিত সংগ্রহ, আরামদায়ক রিডিং মোড এবং প্রাপ্যতা অনুযায়ী ডিজিটাল সাবস্ক্রিপশন বা মেম্বারশিপ সুবিধা পান।";
-        privH = "গোপনীয়তা নীতি";
-        privP = "আমরা আপনার গোপনীয়তাকে সম্মান করি। পরিষেবা পরিচালনা, অভিজ্ঞতা উন্নত করা এবং সহায়তা দেওয়ার জন্য শুধুমাত্র প্রয়োজনীয় কারিগরি তথ্য ও মেম্বারশিপ অবস্থা ব্যবহার করা হয়। অনুমতি ছাড়া তৃতীয় পক্ষের কাছে ব্যক্তিগত ডেটা বিক্রি করা হয় না।";
-        termsH = "নিয়ম ও শর্তাবলী";
-        termsP = "অ্যাপ ও ওয়েবসাইট ব্যবহারের সময় ব্যবহারকারীদের নিজ দেশের প্রযোজ্য স্থানীয় আইন মেনে চলতে হবে। বিষয়বস্তু শুধুমাত্র ব্যক্তিগত পাঠ ও বিনোদনের জন্য; অনুমতি ছাড়া কপি বা পুনরায় প্রকাশ নিষিদ্ধ।";
-        refH = "রিফান্ড ও বাতিলকরণ নীতি";
-        refP = "ডিজিটাল সাবস্ক্রিপশন ও ইন-অ্যাপ প্ল্যানের বাতিলকরণ ও রিফান্ড নিয়ম প্রযোজ্য প্ল্যাটফর্ম নীতি এবং পেমেন্ট শর্ত অনুযায়ী নির্ধারিত হয়। সহায়তার জন্য নিচে যোগাযোগ করুন।";
-        conH = "যোগাযোগ করুন"; conP = "অ্যাপের নাম: Dil Ki Baat\nসাপোর্ট ইমেইল: Rk00ansari@gmail.com";
-        foot = "© 2026 Dil Ki Baat. সর্বস্বত্ব সংরক্ষিত।";
-      } else if (code === "mr") {
-        badge = "अधिकृत अ‍ॅप पान"; label = "भाषा:"; title = "दिल की बात";
-        intro = "दिल की बात हे एक वाचन आणि शायरी प्लॅटफॉर्म आहे, जिथे वापरकर्ते विविध भाषा व प्रदेशांनुसार शायरी आणि स्टेटस वाचू शकतात।";
-        aboutH = "आमच्याबद्दल आणि सेवा";
-        aboutP = "या प्लॅटफॉर्मद्वारे वापरकर्त्यांना निवडक संग्रह, सोयीस्कर वाचन मोड आणि उपलब्ध असल्यास डिजिटल सबस्क्रिप्शन किंवा मेंबरशिप सुविधा मिळते।";
-        privH = "गोपनीयता धोरण";
-        privP = "आम्ही तुमच्या गोपनीयतेचा आदर करतो. सेवा चालवण्यासाठी, अनुभव सुधारण्यासाठी आणि मदत देण्यासाठी केवळ आवश्यक तांत्रिक माहिती व मेंबरशिप स्थिती वापरली जाते. परवानगीशिवाय वैयक्तिक डेटा तृतीय पक्षाला विकला जात नाही.";
-        termsH = "अटी आणि शर्ती";
-        termsP = "अ‍ॅप व वेबसाइट वापरताना वापरकर्त्यांनी आपल्या देशातील लागू स्थानिक कायद्यांचे पालन करणे आवश्यक आहे. मजकूर केवळ वैयक्तिक वाचन व मनोरंजनासाठी आहे; परवानगीशिवाय नक्कल किंवा पुनर्प्रकाशन करण्यास परवानगी नाही.";
-        refH = "परतावा आणि रद्द करण्याचे धोरण";
-        refP = "डिजिटल सबस्क्रिप्शन आणि अ‍ॅपमधील प्लॅनसाठी रद्द करणे व परताव्याचे नियम लागू प्लॅटफॉर्म नियम आणि पेमेंट अटींनुसार असतात. मदतीसाठी खाली संपर्क साधा.";
-        conH = "संपर्क साधा"; conP = "अ‍ॅपचे नाव: दिल की बात (Dil Ki Baat)\nसपोर्ट ईमेल: Rk00ansari@gmail.com";
-        foot = "© 2026 दिल की बात. सर्व हक्क राखीव.";
-      } else if (code === "te") {
-        badge = "అధికారిక యాప్ పేజీ"; label = "భాష:"; title = "Dil Ki Baat";
-        intro = "Dil Ki Baat అనేది వివిధ భాషలు మరియు ప్రాంతాలకు చెందిన వినియోగదారులు షాయరీ మరియు స్టేటస్‌లు చదవగల పఠన వేదిక.";
-        aboutH = "గురించి & సేవలు";
-        aboutP = "ఈ వేదిక ద్వారా వినియోగదారులకు ఎంపిక చేసిన సేకరణలు, సౌకర్యవంతమైన పఠన మోడ్‌లు మరియు అందుబాటులో ఉన్నచోట డిజిటల్ సబ్‌స్క్రిప్షన్ లేదా మెంబర్‌షిప్ సౌకర్యాలు లభిస్తాయి.";
-        privH = "గోప్యతా విధానం";
-        privP = "మేము మీ గోప్యతను గౌరవిస్తాము. సేవను నిర్వహించడానికి, అనుభవాన్ని మెరుగుపరచడానికి మరియు సహాయం అందించడానికి ప్రాథమిక సాంకేతిక వివరాలు మరియు మెంబర్‌షిప్ స్థితి మాత్రమే ఉపయోగించబడతాయి. అనుమతి లేకుండా వ్యక్తిగత డేటాను మూడవ పక్షాలకు విక్రయించము.";
-        termsH = "నిబంధనలు & షరతులు";
-        termsP = "యాప్ మరియు వెబ్‌సైట్ ఉపయోగిస్తున్నప్పుడు వినియోగదారులు తమ దేశంలోని వర్తించే స్థానిక చట్టాలను పాటించాలి. కంటెంట్ వ్యక్తిగత పఠనం మరియు వినోదం కోసం మాత్రమే; అనుమతి లేకుండా కాపీ చేయడం లేదా తిరిగి ప్రచురించడం అనుమతించబడదు.";
-        refH = "రీఫండ్ & రద్దు విధానం";
-        refP = "డిజిటల్ సబ్‌స్క్రిప్షన్‌లు మరియు యాప్‌లోని ప్లాన్‌ల రద్దు మరియు రీఫండ్ నియమాలు వర్తించే ప్లాట్‌ఫామ్ నియమాలు మరియు చెల్లింపు నిబంధనల ప్రకారం ఉంటాయి. సహాయం కోసం క్రింద సంప్రదించండి.";
-        conH = "మమ్మల్ని సంప్రదించండి"; conP = "యాప్ పేరు: Dil Ki Baat\nసపోర్ట్ ఇమెయిల్: Rk00ansari@gmail.com";
-        foot = "© 2026 Dil Ki Baat. అన్ని హక్కులు ప్రత్యేకించబడినవి.";
-      } else if (code === "ta") {
-        badge = "அதிகாரப்பூர்வ செயலி பக்கம்"; label = "மொழி:"; title = "Dil Ki Baat";
-        intro = "Dil Ki Baat என்பது பல்வேறு மொழிகள் மற்றும் பகுதிகளைச் சேர்ந்த பயனர்கள் ஷாயரி மற்றும் ஸ்டேட்டஸ்களைப் படிக்கும் வாசிப்புத் தளமாகும்.";
-        aboutH = "பற்றி & சேவைகள்";
-        aboutP = "இந்தத் தளத்தின் மூலம் தேர்ந்தெடுக்கப்பட்ட தொகுப்புகள், வசதியான வாசிப்பு முறைகள் மற்றும் கிடைக்கும்போது டிஜிட்டல் சந்தா அல்லது உறுப்பினர் திட்டங்களைப் பயனர்கள் பெறலாம்.";
-        privH = "தனியுரிமைக் கொள்கை";
-        privP = "உங்கள் தனியுரிமையை நாங்கள் மதிக்கிறோம். சேவையை இயக்கவும், அனுபவத்தை மேம்படுத்தவும், உதவி வழங்கவும் அடிப்படைத் தொழில்நுட்ப விவரங்கள் மற்றும் உறுப்பினர் நிலை மட்டுமே பயன்படுத்தப்படும். அனுமதியின்றி தனிப்பட்ட தரவு மூன்றாம் தரப்பினருக்கு விற்கப்படாது.";
-        termsH = "விதிமுறைகள் & நிபந்தனைகள்";
-        termsP = "செயலி மற்றும் வலைத்தளத்தைப் பயன்படுத்தும்போது பயனர்கள் தங்கள் நாட்டின் பொருந்தக்கூடிய உள்ளூர் சட்டங்களைப் பின்பற்ற வேண்டும். உள்ளடக்கம் தனிப்பட்ட வாசிப்பு மற்றும் பொழுதுபோக்கிற்கானது; அனுமதியின்றி நகலெடுக்கவோ மீண்டும் வெளியிடவோ கூடாது.";
-        refH = "திரும்பப் பெறுதல் & ரத்து செய்தல் கொள்கை";
-        refP = "டிஜிட்டல் சந்தாக்கள் மற்றும் செயலிக்குள் உள்ள திட்டங்களுக்கான ரத்து மற்றும் திரும்பப் பெறும் விதிகள் பொருந்தக்கூடிய தளம் மற்றும் கட்டண விதிமுறைகளின்படி அமையும். உதவிக்கு கீழே தொடர்பு கொள்ளவும்.";
-        conH = "எங்களைத் தொடர்பு கொள்ள"; conP = "செயலியின் பெயர்: Dil Ki Baat\nஆதரவு மின்னஞ்சல்: Rk00ansari@gmail.com";
-        foot = "© 2026 Dil Ki Baat. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.";
-      } else if (code === "gu") {
-        badge = "અધિકૃત એપ પેજ"; label = "ભાષા:"; title = "Dil Ki Baat";
-        intro = "Dil Ki Baat એ એક વાંચન અને શાયરી પ્લેટફોર્મ છે, જ્યાં યુઝર્સ વિવિધ ભાષાઓ અને વિસ્તારોમાં શાયરી અને સ્ટેટસ વાંચી શકે છે.";
-        aboutH = "અમારા વિશે અને સેવાઓ";
-        aboutP = "આ પ્લેટફોર્મ દ્વારા યુઝર્સને પસંદગીના સંગ્રહ, વાંચનના સરળ મોડ અને ઉપલબ્ધ હોય ત્યાં ડિજિટલ સબ્સ્ક્રિપ્શન અથવા મેમ્બરશિપ સુવિધા મળે છે.";
-        privH = "ગોપનીયતા નીતિ";
-        privP = "અમે તમારી ગોપનીયતાનો આદર કરીએ છીએ. સેવા ચલાવવા, અનુભવ સુધારવા અને મદદ આપવા માટે માત્ર જરૂરી ટેકનિકલ વિગતો અને મેમ્બરશિપ સ્થિતિનો ઉપયોગ થાય છે. પરવાનગી વગર વ્યક્તિગત ડેટા ત્રીજા પક્ષને વેચવામાં આવતો નથી.";
-        termsH = "નિયમો અને શરતો";
-        termsP = "એપ અને વેબસાઈટનો ઉપયોગ કરતી વખતે યુઝર્સે પોતાના દેશના લાગુ સ્થાનિક નિયમોનું પાલન કરવું પડશે. સામગ્રી માત્ર વ્યક્તિગત વાંચન અને મનોરંજન માટે છે; પરવાનગી વગર નકલ કે પુનઃપ્રકાશન માન્ય નથી.";
-        refH = "રિફંડ અને કેન્સલેશન નીતિ";
-        refP = "ડિજિટલ સબ્સ્ક્રિપ્શન અને ઇન-એપ પ્લાન માટે રદ કરવા અને રિફંડના નિયમો લાગુ પ્લેટફોર્મ નિયમો અને ચુકવણી શરતો મુજબ હોય છે. મદદ માટે નીચે સંપર્ક કરો.";
-        conH = "સંપર્ક કરો"; conP = "એપનું નામ: Dil Ki Baat\nસપોર્ટ ઇમેઇલ: Rk00ansari@gmail.com";
-        foot = "© 2026 Dil Ki Baat. બધા હકો અનામત છે.";
-      } else if (code === "kn") {
-        badge = "ಅಧಿಕೃತ ಆ್ಯಪ್ ಪುಟ"; label = "ಭಾಷೆ:"; title = "Dil Ki Baat";
-        intro = "Dil Ki Baat ವಿವಿಧ ಭಾಷೆಗಳು ಮತ್ತು ಪ್ರದೇಶಗಳ ಬಳಕೆದಾರರು ಶಾಯರಿ ಮತ್ತು ಸ್ಟೇಟಸ್‌ಗಳನ್ನು ಓದಬಹುದಾದ ಓದುವ ವೇದಿಕೆಯಾಗಿದೆ.";
-        aboutH = "ನಮ್ಮ ಬಗ್ಗೆ ಮತ್ತು ಸೇವೆಗಳು";
-        aboutP = "ಈ ವೇದಿಕೆಯ ಮೂಲಕ ಬಳಕೆದಾರರಿಗೆ ಆಯ್ದ ಸಂಗ್ರಹಗಳು, ಆರಾಮದಾಯಕ ಓದುವ ಮೋಡ್‌ಗಳು ಮತ್ತು ಲಭ್ಯವಿರುವಲ್ಲಿ ಡಿಜಿಟಲ್ ಚಂದಾದಾರಿಕೆ ಅಥವಾ ಸದಸ್ಯತ್ವ ಯೋಜನೆಗಳು ದೊರೆಯುತ್ತವೆ.";
-        privH = "ಗೌಪ್ಯತೆ ನೀತಿ";
-        privP = "ನಿಮ್ಮ ಗೌಪ್ಯತೆಯನ್ನು ನಾವು ಗೌರವಿಸುತ್ತೇವೆ. ಸೇವೆಯನ್ನು ನಿರ್ವಹಿಸಲು, ಅನುಭವವನ್ನು ಸುಧಾರಿಸಲು ಮತ್ತು ನೆರವು ನೀಡಲು ಅಗತ್ಯವಾದ ತಾಂತ್ರಿಕ ವಿವರಗಳು ಮತ್ತು ಸದಸ್ಯತ್ವ ಸ್ಥಿತಿಯನ್ನು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ಅನುಮತಿಯಿಲ್ಲದೆ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಮೂರನೇ ವ್ಯಕ್ತಿಗಳಿಗೆ ಮಾರಾಟ ಮಾಡಲಾಗುವುದಿಲ್ಲ.";
-        termsH = "ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು";
-        termsP = "ಆ್ಯಪ್ ಮತ್ತು ವೆಬ್‌ಸೈಟ್ ಬಳಸುವಾಗ ಬಳಕೆದಾರರು ತಮ್ಮ ದೇಶದ ಅನ್ವಯವಾಗುವ ಸ್ಥಳೀಯ ಕಾನೂನುಗಳನ್ನು ಪಾಲಿಸಬೇಕು. ವಿಷಯವು ವೈಯಕ್ತಿಕ ಓದುವಿಕೆ ಮತ್ತು ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ; ಅನುಮತಿಯಿಲ್ಲದೆ ನಕಲು ಅಥವಾ ಮರುಪ್ರಕಟಣೆಗೆ ಅನುಮತಿಯಿಲ್ಲ.";
-        refH = "ಮರುಪಾವತಿ ಮತ್ತು ರದ್ದತಿ ನೀತಿ";
-        refP = "ಡಿಜಿಟಲ್ ಚಂದಾದಾರಿಕೆಗಳು ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿನ ಯೋಜನೆಗಳ ರದ್ದತಿ ಮತ್ತು ಮರುಪಾವತಿ ನಿಯಮಗಳು ಅನ್ವಯವಾಗುವ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ನಿಯಮಗಳು ಮತ್ತು ಪಾವತಿ ನಿಯಮಗಳಿಗೆ ಅನುಗುಣವಾಗಿರುತ್ತವೆ. ಸಹಾಯಕ್ಕಾಗಿ ಕೆಳಗೆ ಸಂಪರ್ಕಿಸಿ.";
-        conH = "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ"; conP = "ಆ್ಯಪ್ ಹೆಸರು: Dil Ki Baat\nಸಪೋರ್ಟ್ ಇಮೇಲ್: Rk00ansari@gmail.com";
-        foot = "© 2026 Dil Ki Baat. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.";
-      } else if (code === "ml") {
-        badge = "ഔദ്യോഗിക ആപ്പ് പേജ്"; label = "ഭാഷ:"; title = "Dil Ki Baat";
-        intro = "Dil Ki Baat വിവിധ ഭാഷകളിലെയും പ്രദേശങ്ങളിലെയും ഉപയോക്താക്കൾക്ക് ഷായരിയും സ്റ്റാറ്റസുകളും വായിക്കാനാകുന്ന ഒരു വായനാ പ്ലാറ്റ്‌ഫോമാണ്.";
-        aboutH = "ഞങ്ങളെക്കുറിച്ചും സേവനങ്ങളും";
-        aboutP = "ഈ പ്ലാറ്റ്‌ഫോമിലൂടെ ഉപയോക്താക്കൾക്ക് തിരഞ്ഞെടുത്ത ശേഖരങ്ങൾ, സൗകര്യപ്രദമായ വായനാ രീതികൾ, ലഭ്യമാകുമ്പോൾ ഡിജിറ്റൽ സബ്‌സ്‌ക്രിപ്ഷൻ അല്ലെങ്കിൽ മെമ്പർഷിപ്പ് പ്ലാനുകൾ എന്നിവ ലഭിക്കും.";
-        privH = "സ്വകാര്യതാ നയം";
-        privP = "ഞങ്ങൾ നിങ്ങളുടെ സ്വകാര്യതയെ മാനിക്കുന്നു. സേവനം പ്രവർത്തിപ്പിക്കാനും അനുഭവം മെച്ചപ്പെടുത്താനും സഹായം നൽകാനും അടിസ്ഥാന സാങ്കേതിക വിവരങ്ങളും അംഗത്വ നിലയും മാത്രമാണ് ഉപയോഗിക്കുന്നത്. അനുമതിയില്ലാതെ വ്യക്തിഗത വിവരങ്ങൾ മൂന്നാം കക്ഷികൾക്ക് വിൽക്കുന്നതല്ല.";
-        termsH = "നിബന്ധനകളും വ്യവസ്ഥകളും";
-        termsP = "ആപ്പും വെബ്‌സൈറ്റും ഉപയോഗിക്കുമ്പോൾ ഉപയോക്താക്കൾ അതത് രാജ്യത്തെ ബാധകമായ പ്രാദേശിക നിയമങ്ങൾ പാലിക്കണം. ഉള്ളടക്കം വ്യക്തിഗത വായനയ്ക്കും വിനോദത്തിനും മാത്രമുള്ളതാണ്; അനുമതിയില്ലാതെ പകർത്തുകയോ പുനഃപ്രസിദ്ധീകരിക്കുകയോ ചെയ്യരുത്.";
-        refH = "റീഫണ്ട്, റദ്ദാക്കൽ നയം";
-        refP = "ഡിജിറ്റൽ സബ്‌സ്‌ക്രിപ്ഷനുകളുടെയും ഇൻ-ആപ്പ് പ്ലാനുകളുടെയും റദ്ദാക്കൽ, റീഫണ്ട് നിബന്ധനകൾ ബാധകമായ പ്ലാറ്റ്‌ഫോം നിയമങ്ങൾക്കും പേയ്‌മെന്റ് വ്യവസ്ഥകൾക്കും അനുസൃതമായിരിക്കും. സഹായത്തിന് താഴെ ബന്ധപ്പെടുക.";
-        conH = "ഞങ്ങളെ ബന്ധപ്പെടുക"; conP = "ആപ്പിന്റെ പേര്: Dil Ki Baat\nസപ്പോർട്ട് ഇമെയിൽ: Rk00ansari@gmail.com";
-        foot = "© 2026 Dil Ki Baat. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.";
-      } else if (code === "pa") {
-        badge = "ਅਧਿਕਾਰਤ ਐਪ ਪੇਜ"; label = "ਭਾਸ਼ਾ:"; title = "ਦਿਲ ਕੀ ਬਾਤ";
-        intro = "ਦਿਲ ਕੀ ਬਾਤ ਇੱਕ ਰੀਡਿੰਗ ਅਤੇ ਸ਼ਾਇਰੀ ਪਲੇਟਫਾਰਮ ਹੈ, ਜਿੱਥੇ ਯੂਜ਼ਰਜ਼ ਵੱਖ-ਵੱਖ ਭਾਸ਼ਾਵਾਂ ਅਤੇ ਦੇਸ਼ਾਂ ਵਿੱਚ ਸ਼ਾਇਰੀ ਅਤੇ ਸਟੇਟਸ ਪੜ੍ਹ ਸਕਦੇ ਹਨ।";
-        aboutH = "ਸਾਡੇ ਬਾਰੇ ਅਤੇ ਸੇਵਾਵਾਂ";
-        aboutP = "ਇਸ ਪਲੇਟਫਾਰਮ ਰਾਹੀਂ ਯੂਜ਼ਰਜ਼ ਨੂੰ ਚੁਣੀ ਹੋਈ ਸ਼ਾਇਰੀ, ਪੜ੍ਹਨ ਦੇ ਆਸਾਨ ਮੋਡ ਅਤੇ ਜਿੱਥੇ ਉਪਲਬਧ ਹੋਵੇ ਉੱਥੇ ਡਿਜੀਟਲ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਮੈਂਬਰਸ਼ਿਪ ਦੀ ਸਹੂਲਤ ਮਿਲਦੀ ਹੈ।";
-        privH = "ਗੋਪਨੀਯਤਾ ਨੀਤੀ";
-        privP = "ਅਸੀਂ ਤੁਹਾਡੀ ਨਿੱਜਤਾ ਦਾ ਸਤਿਕਾਰ ਕਰਦੇ ਹਾਂ। ਸੇਵਾ ਚਲਾਉਣ, ਅਨੁਭਵ ਬਿਹਤਰ ਬਣਾਉਣ ਅਤੇ ਮਦਦ ਦੇਣ ਲਈ ਸਿਰਫ਼ ਲੋੜੀਂਦੀ ਤਕਨੀਕੀ ਜਾਣਕਾਰੀ ਅਤੇ ਮੈਂਬਰਸ਼ਿਪ ਸਥਿਤੀ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਬਿਨਾਂ ਇਜਾਜ਼ਤ ਨਿੱਜੀ ਡਾਟਾ ਨਹੀਂ ਵੇਚਿਆ ਜਾਂਦਾ।";
-        termsH = "ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ";
-        termsP = "ਐਪ ਅਤੇ ਵੈੱਬਸਾਈਟ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਸਮੇਂ ਯੂਜ਼ਰਜ਼ ਨੂੰ ਆਪਣੇ ਦੇਸ਼ ਦੇ ਲਾਗੂ ਸਥਾਨਕ ਨਿਯਮਾਂ ਦੀ ਪਾਲਣਾ ਕਰਨੀ ਹੋਵੇਗੀ। ਸਮੱਗਰੀ ਸਿਰਫ਼ ਨਿੱਜੀ ਪੜ੍ਹਨ ਅਤੇ ਮਨੋਰੰਜਨ ਲਈ ਹੈ, ਬਿਨਾਂ ਇਜਾਜ਼ਤ ਨਕਲ ਮਨਜ਼ੂਰ ਨਹੀਂ।";
-        refH = "ਰਿਫੰਡ ਅਤੇ ਕੈਂਸਲੇਸ਼ਨ ਨੀਤੀ";
-        refP = "ਡਿਜੀਟਲ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਅਤੇ ਇਨ-ਐਪ ਪਲਾਨ ਲਈ ਕੈਂਸਲੇਸ਼ਨ ਅਤੇ ਰਿਫੰਡ ਦੀਆਂ ਸ਼ਰਤਾਂ ਲਾਗੂ ਪਲੇਟਫਾਰਮ ਨਿਯਮਾਂ ਅਤੇ ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ ਅਨੁਸਾਰ ਹੁੰਦੀਆਂ ਹਨ। ਮਦਦ ਲਈ ਹੇਠਾਂ ਸੰਪਰਕ ਕਰੋ।";
-        conH = "ਸੰਪਰਕ ਕਰੋ"; conP = "ਐਪ ਦਾ ਨਾਮ: ਦਿਲ ਕੀ ਬਾਤ (Dil Ki Baat)\nਸਪੋਰਟ ਈਮੇਲ: Rk00ansari@gmail.com";
-        foot = "© 2026 ਦਿਲ ਕੀ ਬਾਤ। ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।";
-      } else if (code === "or") {
-        badge = "ଅଧିକୃତ ଆପ୍ ପୃଷ୍ଠା"; label = "ଭାଷା:"; title = "Dil Ki Baat";
-        intro = "Dil Ki Baat ଏକ ପଠନ ଏବଂ ଶାୟରୀ ପ୍ଲାଟଫର୍ମ, ଯେଉଁଠାରେ ବ୍ୟବହାରକାରୀ ବିଭିନ୍ନ ଭାଷା ଏବଂ ଅଞ୍ଚଳରେ ଶାୟରୀ ଓ ଷ୍ଟାଟସ୍ ପଢ଼ିପାରିବେ।";
-        aboutH = "ଆମ ବିଷୟରେ ଓ ସେବା";
-        aboutP = "ଏହି ପ୍ଲାଟଫର୍ମ ମାଧ୍ୟମରେ ବ୍ୟବହାରକାରୀଙ୍କୁ ମନୋନୀତ ସଂଗ୍ରହ, ଆରାମଦାୟକ ପଠନ ମୋଡ୍ ଏବଂ ଉପଲବ୍ଧ ସ୍ଥାନରେ ଡିଜିଟାଲ୍ ସବସ୍କ୍ରିପସନ୍ କିମ୍ବା ମେମ୍ବରସିପ୍ ସୁବିଧା ମିଳେ।";
-        privH = "ଗୋପନୀୟତା ନୀତି";
-        privP = "ଆମେ ଆପଣଙ୍କ ଗୋପନୀୟତାକୁ ସମ୍ମାନ କରୁ। ସେବା ଚଳାଇବା, ଅଭିଜ୍ଞତା ଉନ୍ନତ କରିବା ଏବଂ ସହାୟତା ଦେବା ପାଇଁ କେବଳ ଆବଶ୍ୟକ ବୈଷୟିକ ବିବରଣୀ ଓ ସଦସ୍ୟତା ସ୍ଥିତି ବ୍ୟବହାର କରାଯାଏ। ଅନୁମତି ବିନା ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ତୃତୀୟ ପକ୍ଷଙ୍କୁ ବିକ୍ରି ହୁଏ ନାହିଁ।";
-        termsH = "ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ";
-        termsP = "ଆପ୍ ଏବଂ ୱେବସାଇଟ୍ ବ୍ୟବହାର କରିବା ସମୟରେ ବ୍ୟବହାରକାରୀମାନେ ନିଜ ଦେଶର ପ୍ରଯୁଜ୍ୟ ସ୍ଥାନୀୟ ନିୟମ ମାନିବା ଆବଶ୍ୟକ। ବିଷୟବସ୍ତୁ କେବଳ ବ୍ୟକ୍ତିଗତ ପଠନ ଓ ମନୋରଞ୍ଜନ ପାଇଁ; ବିନା ଅନୁମତିରେ ନକଲ କିମ୍ବା ପୁନଃପ୍ରକାଶନ ଅନୁମତିଯୋଗ୍ୟ ନୁହେଁ।";
-        refH = "ରିଫଣ୍ଡ ଓ ବାତିଲ୍ ନୀତି";
-        r
+<div class="container" id="pageBox">
+<div class="top-bar">
+<div class="badge" id="badge">Official App Page</div>
+<div>
+<label for="langSelect" id="lblLang" style="color:#e6be7a;font-weight:bold;margin-right:6px;">Language:</label>
+<select id="langSelect" onchange="runLang()" oninput="runLang()">
+<option value="en">English</option>
+<option value="hi">हिन्दी (Hindi)</option>
+<option value="bn">বাংলা (Bengali)</option>
+<option value="mr">मराठी (Marathi)</option>
+<option value="te">తెలుగు (Telugu)</option>
+<option value="ta">தமிழ் (Tamil)</option>
+<option value="gu">ગુજરાતી (Gujarati)</option>
+<option value="kn">ಕನ್ನಡ (Kannada)</option>
+<option value="ml">മലയാളം (Malayalam)</option>
+<option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+<option value="or">ଓଡ଼ିଆ (Odia)</option>
+<option value="as">অসমীয়া (Assamese)</option>
+<option value="ur">اردو (Urdu)</option>
+<option value="ar">العربية (Arabic)</option>
+<option value="es">Español (Spanish)</option>
+<option value="fr">Français (French)</option>
+<option value="de">Deutsch (German)</option>
+<option value="pt">Português (Portuguese)</option>
+<option value="ru">Русский (Russian)</option>
+<option value="ja">日本語 (Japanese)</option>
+<option value="zh">中文 (Chinese)</option>
+<option value="id">Bahasa Indonesia</option>
+<option value="tr">Türkçe (Turkish)</option>
+</select>
+</div>
+</div>
+<h1 id="title">Dil Ki Baat</h1>
+<p id="intro">Dil Ki Baat is a reading and shayari platform where users can read thoughtful shayari and status across languages and regions.</p>
+<h2 id="aboutH">About &amp; Services</h2>
+<p id="aboutP">Through this platform, users get curated shayari collections, comfortable reading modes, and access to digital subscription or membership plans where available.</p>
+<h2 id="privH">Privacy Policy</h2>
+<p id="privP">We respect your privacy. Basic technical details and membership status are used only to operate the service, improve user experience, and provide support. We do not sell user personal data to third parties without permission.</p>
+<h2 id="termsH">Terms &amp; Conditions</h2>
+<p id="termsP">Users must comply with applicable local laws in their country while using the app and website. The app and its content are provided for personal reading and entertainment, and unauthorized copying or republication is not permitted.</p>
+<h2 id="refH">Refund &amp; Cancellation Policy</h2>
+<p id="refP">Cancellation and refund terms for digital subscriptions and in-app plans follow applicable platform rules and payment terms. For assistance, please contact us using the details below.</p>
+<h2 id="conH">Contact Us</h2>
+<p id="conP">App Name: Dil Ki Baat<br>Support Email: Rk00ansari@gmail.com</p>
+<footer id="foot">&copy; 2026 Dil Ki Baat. All rights reserved.</footer>
+</div>
+<script>
+var DICT={
+en:{badge:"Official App Page",lblLang:"Language:",title:"Dil Ki Baat",intro:"Dil Ki Baat is a reading and shayari platform where users can read thoughtful shayari and status across languages and regions.",aboutH:"About & Services",aboutP:"Through this platform, users get curated shayari collections, comfortable reading modes, and access to digital subscription or membership plans where available.",privH:"Privacy Policy",privP:"We respect your privacy. Basic technical details and membership status are used only to operate the service, improve user experience, and provide support. We do not sell user personal data to third parties without permission.",termsH:"Terms & Conditions",termsP:"Users must comply with applicable local laws in their country while using the app and website. The app and its content are provided for personal reading and entertainment, and unauthorized copying or republication is not permitted.",refH:"Refund & Cancellation Policy",refP:"Cancellation and refund terms for digital subscriptions and in-app plans follow applicable platform rules and payment terms. For assistance, please contact us using the details below.",conH:"Contact Us",conP:"App Name: Dil Ki Baat<br>Support Email: Rk00ansari@gmail.com",foot:"© 2026 Dil Ki Baat. All rights reserved."},
+hi:{badge:"आधिकारिक ऐप पेज",lblLang:"भाषा:",title:"दिल की बात",intro:"दिल की बात एक रीडिंग और शायरी प्लेटफॉर्म है, जहाँ यूज़र्स अलग-अलग भाषाओं और क्षेत्रों में शायरी और स्टेटस पढ़ सकते हैं।",aboutH:"हमारे बारे में और सेवाएं",aboutP:"इस प्लेटफॉर्म के माध्यम से यूज़र्स को चुनिंदा शायरी संग्रह, पढ़ने के आरामदायक मोड और डिजिटल सब्सक्रिप्शन या मेंबरशिप की सुविधा मिलती है।",privH:"गोपनीयता नीति",privP:"हम आपकी गोपनीयता का सम्मान करते हैं। सेवा चलाने, अनुभव बेहतर बनाने और सहायता देने के लिए केवल आवश्यक तकनीकी जानकारी और मेंबरशिप स्थिति का उपयोग किया जाता है। बिना अनुमति किसी तीसरे पक्ष को व्यक्तिगत डेटा नहीं बेचा जाता।",termsH:"नियम और शर्तें",termsP:"ऐप और वेबसाइट का उपयोग करते समय यूज़र्स को अपने देश के लागू स्थानीय नियमों का पालन करना होगा। सामग्री केवल व्यक्तिगत पढ़ने और मनोरंजन के लिए है, बिना अनुमति नकल या दोबारा प्रकाशन मान्य नहीं है।",refH:"रिफंड और कैंसिलेशन नीति",refP:"डिजिटल सब्सक्रिप्शन और इन-ऐप प्लान के लिए कैंसिलेशन और रिफंड की शर्तें लागू प्लेटफॉर्म नियमों और भुगतान शर्तों के अनुसार होती हैं। सहायता के लिए नीचे संपर्क करें।",conH:"संपर्क करें",conP:"ऐप का नाम: दिल की बात (Dil Ki Baat)<br>सपोर्ट ईमेल: Rk00ansari@gmail.com",foot:"© 2026 दिल की बात। सर्वाधिकार सुरक्षित।"},
+bn:{badge:"অফিসিয়াল অ্যাপ পেজ",lblLang:"ভাষা:",title:"Dil Ki Baat",intro:"Dil Ki Baat একটি রিডিং ও শায়ারি প্ল্যাটফর্ম, যেখানে ব্যবহারকারীরা বিভিন্ন ভাষা ও অঞ্চলের শায়ারি এবং স্ট্যাটাস পড়তে পারেন।",aboutH:"পরিচিতি ও সেবাসমূহ",aboutP:"এই প্ল্যাটফর্মের মাধ্যমে ব্যবহারকারীরা নির্বাচিত সংগ্রহ, আরামদায়ক রিডিং মোড এবং প্রাপ্যতা অনুযায়ী ডিজিটাল সাবস্ক্রিপশন বা মেম্বারশিপ সুবিধা পান।",privH:"গোপনীয়তা নীতি",privP:"আমরা আপনার গোপনীয়তাকে সম্মান করি। পরিষেবা পরিচালনা, অভিজ্ঞতা উন্নত করা এবং সহায়তা দেওয়ার জন্য শুধুমাত্র প্রয়োজনীয় কারিগরি তথ্য ও মেম্বারশিপ অবস্থা ব্যবহার করা হয়। অনুমতি ছাড়া তৃতীয় পক্ষের কাছে ব্যক্তিগত ডেটা বিক্রি করা হয় না।",termsH:"নিয়ম ও শর্তাবলী",termsP:"অ্যাপ ও ওয়েবসাইট ব্যবহারের সময় ব্যবহারকারীদের নিজ দেশের প্রযোজ্য স্থানীয় আইন মেনে চলতে হবে। বিষয়বস্তু শুধুমাত্র ব্যক্তিগত পাঠ ও বিনোদনের জন্য; অনুমতি ছাড়া কপি বা পুনরায় প্রকাশ নিষিদ্ধ।",refH:"রিফান্ড ও বাতিলকরণ নীতি",refP:"ডিজিটাল সাবস্ক্রিপশন ও ইন-অ্যাপ প্ল্যানের বাতিলকরণ ও রিফান্ড নিয়ম প্রযোজ্য প্ল্যাটফর্ম নীতি এবং পেমেন্ট শর্ত অনুযায়ী নির্ধারিত হয়। সহায়তার জন্য নিচে যোগাযোগ করুন।",conH:"যোগাযোগ করুন",conP:"অ্যাপের নাম: Dil Ki Baat<br>সাপোর্ট ইমেইল: Rk00ansari@gmail.com",foot:"© 2026 Dil Ki Baat. সর্বস্বত্ব সংরক্ষিত।"},
+mr:{badge:"अधिकृत अ‍ॅप पान",lblLang:"भाषा:",title:"दिल की बात",intro:"दिल की बात हे एक वाचन आणि शायरी प्लॅटफॉर्म आहे, जिथे वापरकर्ते विविध भाषा व प्रदेशांनुसार शायरी आणि स्टेटस वाचू शकतात.",aboutH:"आमच्याबद्दल आणि सेवा",aboutP:"या प्लॅटफॉर्मद्वारे वापरकर्त्यांना निवडक संग्रह, सोयीस्कर वाचन मोड आणि उपलब्ध असल्यास डिजिटल सबस्क्रिप्शन किंवा मेंबरशिप सुविधा मिळते.",privH:"गोपनीयता धोरण",privP:"आम्ही तुमच्या गोपनीयतेचा आदर करतो. सेवा चालवण्यासाठी, अनुभव सुधारण्यासाठी आणि मदत देण्यासाठी केवळ आवश्यक तांत्रिक माहिती व मेंबरशिप स्थिती वापरली जाते. परवानगीशिवाय वैयक्तिक डेटा तृतीय पक्षाला विकला जात नाही.",termsH:"अटी आणि शर्ती",termsP:"अ‍ॅप व वेबसाइट वापरताना वापरकर्त्यांनी आपल्या देशातील लागू स्थानिक कायद्यांचे पालन करणे आवश्यक आहे. मजकूर केवळ वैयक्तिक वाचन व मनोरंजनासाठी आहे; परवानगीशिवाय नक्कल किंवा पुनर्प्रकाशन करण्यास परवानगी नाही.",refH:"परतावा आणि रद्द करण्याचे धोरण",refP:"डिजिटल सबस्क्रिप्शन आणि अ‍ॅपमधील प्लॅनसाठी रद्द करणे व परताव्याचे नियम लागू प्लॅटफॉर्म नियम आणि पेमेंट अटींनुसार असतात. मदतीसाठी खाली संपर्क साधा.",conH:"संपर्क साधा",conP:"अ‍ॅपचे नाव: दिल की बात (Dil Ki Baat)<br>सपोर्ट ईमेल: Rk00ansari@gmail.com",foot:"© 2026 दिल की बात. सर्व हक्क राखीव."},
+te:{badge:"అధికారిక యాప్ పేజీ",lblLang:"భాష:",title:"Dil Ki Baat",intro:"Dil Ki Baat అనేది వివిధ భాషలు మరియు ప్రాంతాలకు చెందిన వినియోగదారులు షాయరీ మరియు స్టేటస్‌లు చదవగల పఠన వేదిక.",aboutH:"గురించి & సేవలు",aboutP:"ఈ వేదిక ద్వారా వినియోగదారులకు ఎంపిక చేసిన సేకరణలు, సౌకర్యవంతమైన పఠన మోడ్‌లు మరియు అందుబాటులో ఉన్నచోట డిజిటల్ సబ్‌స్క్రిప్షన్ లేదా మెంబర్‌షిప్ సౌకర్యాలు లభిస్తాయి.",privH:"గోప్యతా విధానం",privP:"మేము మీ గోప్యతను గౌరవిస్తాము. సేవను నిర్వహించడానికి, అనుభవాన్ని మెరుగుపరచడానికి మరియు సహాయం అందించడానికి ప్రాథమిక సాంకేతిక వివరాలు మరియు మెంబర్‌షిప్ స్థితి మాత్రమే ఉపయోగించబడతాయి. అనుమతి లేకుండా వ్యక్తిగత డేటాను మూడవ పక్షాలకు విక్రయించము.",termsH:"నిబంధనలు & షరతులు",termsP:"యాప్ మరియు వెబ్‌సైట్ ఉపయోగిస్తున్నప్పుడు వినియోగదారులు తమ దేశంలోని వర్తించే స్థానిక చట్టాలను పాటించాలి. కంటెంట్ వ్యక్తిగత పఠనం మరియు వినోదం కోసం మాత్రమే; అనుమతి లేకుండా కాపీ చేయడం లేదా తిరిగి ప్రచురించడం అనుమతించబడదు.",refH:"రీఫండ్ & రద్దు విధానం",refP:"డిజిటల్ సబ్‌స్క్రిప్షన్‌లు మరియు యాప్‌లోని ప్లాన్‌ల రద్దు మరియు రీఫండ్ నియమాలు వర్తించే ప్లాట్‌ఫామ్ నియమాలు మరియు చెల్లింపు నిబంధనల ప్రకారం ఉంటాయి. సహాయం కోసం క్రింద సంప్రదించండి.",conH:"మమ్మల్ని సంప్రదించండి",conP:"యాప్ పేరు: Dil Ki Baat<br>సపోర్ట్ ఇమెయిల్: Rk00ansari@gmail.com",foot:"© 2026 Dil Ki Baat. అన్ని హక్కులు ప్రత్యేకించబడినవి."},
+ta:{badge:"அதிகாரப்பூர்வ செயலி பக்கம்",lblLang:"மொழி:",title:"Dil Ki Baat",intro:"Dil Ki Baat என்பது பல்வேறு மொழிகள் மற்றும் பகுதிகளைச் சேர்ந்த பயனர்கள் ஷாயரி மற்றும் ஸ்டேட்டஸ்களைப் படிக்கும் வாசிப்புத் தளமாகும்.",aboutH:"பற்றி & சேவைகள்",aboutP:"இந்தத் தளத்தின் மூலம் தேர்ந்தெடுக்கப்பட்ட தொகுப்புகள், வசதியான வாசிப்பு முறைகள் மற்றும் கிடைக்கும்போது டிஜிட்டல் சந்தா அல்லது உறுப்பினர் திட்டங்களைப் பயனர்கள் பெறலாம்.",privH:"தனியுரிமைக் கொள்கை",privP:"உங்கள் தனியுரிமையை நாங்கள் மதிக்கிறோம். சேவையை இயக்கவும், அனுபவத்தை மேம்படுத்தவும், உதவி வழங்கவும் அடிப்படைத் தொழில்நுட்ப விவரங்கள் மற்றும் உறுப்பினர் நிலை மட்டுமே பயன்படுத்தப்படும். அனுமதியின்றி தனிப்பட்ட தரவு மூன்றாம் தரப்பினருக்கு விற்கப்படாது.",termsH:"விதிமுறைகள் & நிபந்தனைகள்",termsP:"செயலி மற்றும் வலைத்தளத்தைப் பயன்படுத்தும்போது பயனர்கள் தங்கள் நாட்டின் பொருந்தக்கூடிய உள்ளூர் சட்டங்களைப் பின்பற்ற வேண்டும். உள்ளடக்கம் தனிப்பட்ட வாசிப்பு மற்றும் பொழுதுபோக்கிற்கானது; அனுமதியின்றி நகலெடுக்கவோ மீண்டும் வெளியிடவோ கூடாது.",refH:"திரும்பப் பெறுதல் & ரத்து செய்தல் கொள்கை",refP:"டிஜிட்டல் சந்தாக்கள் மற்றும் செயலிக்குள் உள்ள திட்டங்களுக்கான ரத்து மற்றும் திரும்பப் பெறும் விதிகள் பொருந்தக்கூடிய தளம் மற்றும் கட்டண விதிமுறைகளின்படி அமையும். உதவிக்கு கீழே தொடர்பு கொள்ளவும்.",conH:"எங்களைத் தொடர்பு கொள்ள",conP:"செயலியின் பெயர்: Dil Ki Baat<br>ஆதரவு மின்னஞ்சல்: Rk00ansari@gmail.com",foot:"© 2026 Dil Ki Baat. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."},
+gu:{badge:"અધિકૃત એપ પેજ",lblLang:"ભાષા:",title:"Dil Ki Baat",intro:"Dil Ki Baat એ એક વાંચન અને શાયરી પ્લેટફોર્મ છે, જ્યાં યુઝર્સ વિવિધ ભાષાઓ અને વિસ્તારોમાં શાયરી અને સ્ટેટસ વાંચી શકે છે.",aboutH:"અમારા વિશે અને સેવાઓ",aboutP:"આ પ્લેટફોર્મ દ્વારા યુઝર્સને પસંદગીના સંગ્રહ, વાંચનના સરળ મોડ અને ઉપલબ્ધ હોય ત્યાં ડિજિટલ સબ્સ્ક્રિપ્શન અથવા મેમ્બરશિપ સુવિધા મળે છે.",privH:"ગોપનીયતા નીતિ",privP:"અમે તમારી ગોપનીયતાનો આદર કરીએ છીએ. સેવા ચલાવવા, અનુભવ સુધારવા અને મદદ આપવા માટે માત્ર જરૂરી ટેકનિકલ વિગતો અને મેમ્બરશિપ સ્થિતિનો ઉપયોગ થાય છે. પરવાનગી વગર વ્યક્તિગત ડેટા ત્રીજા પક્ષને વેચવામાં આવતો નથી.",termsH:"નિયમો અને શરતો",termsP:"એપ અને વેબસાઈટનો ઉપયોગ કરતી વખતે યુઝર્સે પોતાના દેશના લાગુ સ્થાનિક નિયમોનું પાલન કરવું પડશે. સામગ્રી માત્ર વ્યક્તિગત વાંચન અને મનોરંજન માટે છે; પરવાનગી વગર નકલ કે પુનઃપ્રકાશન માન્ય નથી.",refH:"રિફંડ અને કેન્સલેશન નીતિ",refP:"ડિજિટલ સબ્સ્ક્રિપ્શન અને ઇન-એપ પ્લાન માટે રદ કરવા અને રિફંડના નિયમો લાગુ પ્લેટફોર્મ નિયમો અને ચુકવણી શરતો મુજબ હોય છે. મદદ માટે નીચે સંપર્ક કરો.",conH:"સંપર્ક કરો",conP:"એપનું નામ: Dil Ki Baat<br>સપોર્ટ ઇમેઇલ: Rk00ansari@gmail.com",foot:"© 2026 Dil Ki Baat. બધા હકો અનામત છે."},
+kn:{badge:"ಅಧಿಕೃತ ಆ್ಯಪ್ ಪುಟ",lblLang:"ಭಾಷೆ:",title:"Dil Ki Baat",intro:"Dil Ki Baat ವಿವಿಧ ಭಾಷೆಗಳು ಮತ್ತು ಪ್ರದೇಶಗಳ ಬಳಕೆದಾರರು ಶಾಯರಿ ಮತ್ತು ಸ್ಟೇಟಸ್‌ಗಳನ್ನು ಓದಬಹುದಾದ ಓದುವ ವೇದಿಕೆಯಾಗಿದೆ.",aboutH:"ನಮ್ಮ ಬಗ್ಗೆ ಮತ್ತು ಸೇವೆಗಳು",aboutP:"ಈ ವೇದಿಕೆಯ ಮೂಲಕ ಬಳಕೆದಾರರಿಗೆ ಆಯ್ದ ಸಂಗ್ರಹಗಳು, ಆರಾಮದಾಯಕ ಓದುವ ಮೋಡ್‌ಗಳು ಮತ್ತು ಲಭ್ಯವಿರುವಲ್ಲಿ ಡಿಜಿಟಲ್ ಚಂದಾದಾರಿಕೆ ಅಥವಾ ಸದಸ್ಯತ್ವ ಯೋಜನೆಗಳು ದೊರೆಯುತ್ತವೆ.",privH:"ಗೌಪ್ಯತೆ ನೀತಿ",privP:"ನಿಮ್ಮ ಗೌಪ್ಯತೆಯನ್ನು ನಾವು ಗೌರವಿಸುತ್ತೇವೆ. ಸೇವೆಯನ್ನು ನಿರ್ವಹಿಸಲು, ಅನುಭವವನ್ನು ಸುಧಾರಿಸಲು ಮತ್ತು ನೆರವು ನೀಡಲು ಅಗತ್ಯವಾದ ತಾಂತ್ರಿಕ ವಿವರಗಳು ಮತ್ತು ಸದಸ್ಯತ್ವ ಸ್ಥಿತಿಯನ್ನು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ಅನುಮತಿಯಿಲ್ಲದೆ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಮೂರನೇ ವ್ಯಕ್ತಿಗಳಿಗೆ ಮಾರಾಟ ಮಾಡಲಾಗುವುದಿಲ್ಲ.",termsH:"ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು",termsP:"ಆ್ಯಪ್ ಮತ್ತು ವೆಬ್‌ಸೈಟ್ ಬಳಸುವಾಗ ಬಳಕೆದಾರರು ತಮ್ಮ ದೇಶದ ಅನ್ವಯವಾಗುವ ಸ್ಥಳೀಯ ಕಾನೂನುಗಳನ್ನು ಪಾಲಿಸಬೇಕು. ವಿಷಯವು ವೈಯಕ್ತಿಕ ಓದುವಿಕೆ ಮತ್ತು ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ; ಅನುಮತಿಯಿಲ್ಲದೆ ನಕಲು ಅಥವಾ ಮರುಪ್ರಕಟಣೆಗೆ ಅನುಮತಿಯಿಲ್ಲ.",refH:"ಮರುಪಾವತಿ ಮತ್ತು ರದ್ದತಿ ನೀತಿ",refP:"ಡಿಜಿಟಲ್ ಚಂದಾದಾರಿಕೆಗಳು ಮತ್ತು ಆ್ಯಪ್‌ನಲ್ಲಿನ ಯೋಜನೆಗಳ ರದ್ದತಿ ಮತ್ತು ಮರುಪಾವತಿ ನಿಯಮಗಳು ಅನ್ವಯವಾಗುವ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ನಿಯಮಗಳು ಮತ್ತು ಪಾವತಿ ನಿಯಮಗಳಿಗೆ ಅನುಗುಣವಾಗಿರುತ್ತವೆ. ಸಹಾಯಕ್ಕಾಗಿ ಕೆಳಗೆ ಸಂಪರ್ಕಿಸಿ.",conH:"ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",conP:"ಆ್ಯಪ್ ಹೆಸರು: Dil Ki Baat<br>ಸಪೋರ್ಟ್ ಇಮೇಲ್: Rk00ansari@gmail.com",foot:"© 2026 Dil Ki Baat. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."},
+ml:{badge:"ഔദ്യോഗിക ആപ്പ് പേജ്",lblLang:"ഭാഷ:",title:"Dil Ki Baat",intro:"Dil Ki Baat വിവിധ ഭാഷകളിലെയും പ്രദേശങ്ങളിലെയും ഉപയോക്താക്കൾക്ക് ഷായരിയും സ്റ്റാറ്റസുകളും വായിക്കാനാകുന്ന ഒരു വായനാ പ്ലാറ്റ്‌ഫോമാണ്.",aboutH:"ഞങ്ങളെക്കുറിച്ചും സേവനങ്ങളും",aboutP:"ഈ പ്ലാറ്റ്‌ഫോമിലൂടെ ഉപയോക്താക്കൾക്ക് തിരഞ്ഞെടുത്ത ശേഖരങ്ങൾ, സൗകര്യപ്രദമായ വായനാ രീതികൾ, ലഭ്യമാകുമ്പോൾ ഡിജിറ്റൽ സബ്‌സ്‌ക്രിപ്ഷൻ അല്ലെങ്കിൽ മെമ്പർഷിപ്പ് പ്ലാനുകൾ എന്നിവ ലഭിക്കും.",privH:"സ്വകാര്യതാ നയം",privP:"ഞങ്ങൾ നിങ്ങളുടെ സ്വകാര്യതയെ മാനിക്കുന്നു. സേവനം പ്രവർത്തിപ്പിക്കാനും അനുഭവം മെച്ചപ്പെടുത്താനും സഹായം നൽകാനും അടിസ്ഥാന സാങ്കേതിക വിവരങ്ങളും അംഗത്വ നിലയും മാത്രമാണ് ഉപയോഗിക്കുന്നത്. അനുമതിയില്ലാതെ വ്യക്തിഗത വിവരങ്ങൾ മൂന്നാം കക്ഷികൾക്ക് വിൽക്കുന്നതല്ല.",termsH:"നിബന്ധനകളും വ്യവസ്ഥകളും",termsP:"ആപ്പും വെബ്‌സൈറ്റും ഉപയോഗിക്കുമ്പോൾ ഉപയോക്താക്കൾ അതത് രാജ്യത്തെ ബാധകമായ പ്രാദേശിക നിയമങ്ങൾ പാലിക്കണം. ഉള്ളടക്കം വ്യക്തിഗത വായനയ്ക്കും വിനോദത്തിനും മാത്രമുള്ളതാണ്; അനുമതിയില്ലാതെ പകർത്തുകയോ പുനഃപ്രസിദ്ധീകരിക്കുകയോ ചെയ്യരുത്.",refH:"റീഫണ്ട്, റദ്ദാക്കൽ നയം",refP:"ഡിജിറ്റൽ സബ്‌സ്‌ക്രിപ്ഷനുകളുടെയും ഇൻ-ആപ്പ് പ്ലാനുകളുടെയും റദ്ദാക്കൽ, റീഫണ്ട് നിബന്ധനകൾ ബാധകമായ പ്ലാറ്റ്‌ഫോം നിയമങ്ങൾക്കും പേയ്‌മെന്റ് വ്യവസ്ഥകൾക്കും അനുസൃതമായിരിക്കും. സഹായത്തിന് താഴെ ബന്ധപ്പെടുക.",conH:"ഞങ്ങളെ ബന്ധപ്പെടുക",conP:"ആപ്പിന്റെ പേര്: Dil Ki Baat<br>സപ്പോർട്ട് ഇമെയിൽ: Rk00ansari@gmail.com",foot:"© 2026 Dil Ki Baat. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം."},
+pa:{badge:"ਅਧਿਕਾਰਤ ਐਪ ਪੇਜ",lblLang:"ਭਾਸ਼ਾ:",title:"ਦਿਲ ਕੀ ਬਾਤ",intro:"ਦਿਲ ਕੀ ਬਾਤ ਇੱਕ ਰੀਡਿੰਗ ਅਤੇ ਸ਼ਾਇਰੀ ਪਲੇਟਫਾਰਮ ਹੈ, ਜਿੱਥੇ ਯੂਜ਼ਰਜ਼ ਵੱਖ-ਵੱਖ ਭਾਸ਼ਾਵਾਂ ਅਤੇ ਦੇਸ਼ਾਂ ਵਿੱਚ ਸ਼ਾਇਰੀ ਅਤੇ ਸਟੇਟਸ ਪੜ੍ਹ ਸਕਦੇ ਹਨ।",aboutH:"ਸਾਡੇ ਬਾਰੇ ਅਤੇ ਸੇਵਾਵਾਂ",aboutP:"ਇਸ ਪਲੇਟਫਾਰਮ ਰਾਹੀਂ ਯੂਜ਼ਰਜ਼ ਨੂੰ ਚੁਣੀ ਹੋਈ ਸ਼ਾਇਰੀ, ਪੜ੍ਹਨ ਦੇ ਆਸਾਨ ਮੋਡ ਅਤੇ ਜਿੱਥੇ ਉਪਲਬਧ ਹੋਵੇ ਉੱਥੇ ਡਿਜੀਟਲ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਮੈਂਬਰਸ਼ਿਪ ਦੀ ਸਹੂਲਤ ਮਿਲਦੀ ਹੈ।",privH:"ਗੋਪਨੀਯਤਾ ਨੀਤੀ",privP:"ਅਸੀਂ ਤੁਹਾਡੀ ਨਿੱਜਤਾ ਦਾ ਸਤਿਕਾਰ ਕਰਦੇ ਹਾਂ। ਸੇਵਾ ਚਲਾਉਣ, ਅਨੁਭਵ ਬਿਹਤਰ ਬਣਾਉਣ ਅਤੇ ਮਦਦ ਦੇਣ ਲਈ ਸਿਰਫ਼ ਲੋੜੀਂਦੀ ਤਕਨੀਕੀ ਜਾਣਕਾਰੀ ਅਤੇ ਮੈਂਬਰਸ਼ਿਪ ਸਥਿਤੀ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਬਿਨਾਂ ਇਜਾਜ਼ਤ ਨਿੱਜੀ ਡਾਟਾ ਨਹੀਂ ਵੇਚਿਆ ਜਾਂਦਾ।",termsH:"ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ",termsP:"ਐਪ ਅਤੇ ਵੈੱਬਸਾਈਟ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਸਮੇਂ ਯੂਜ਼ਰਜ਼ ਨੂੰ ਆਪਣੇ ਦੇਸ਼ ਦੇ ਲਾਗੂ ਸਥਾਨਕ ਨਿਯਮਾਂ ਦੀ ਪਾਲਣਾ ਕਰਨੀ ਹੋਵੇਗੀ। ਸਮੱਗਰੀ ਸਿਰਫ਼ ਨਿੱਜੀ ਪੜ੍ਹਨ ਅਤੇ ਮਨੋਰੰਜਨ ਲਈ ਹੈ, ਬਿਨਾਂ ਇਜਾਜ਼ਤ ਨਕਲ ਮਨਜ਼ੂਰ ਨਹੀਂ।",refH:"ਰਿਫੰਡ ਅਤੇ ਕੈਂਸਲੇਸ਼ਨ ਨੀਤੀ",refP:"ਡਿਜੀਟਲ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਅਤੇ ਇਨ-ਐਪ ਪਲਾਨ ਲਈ ਕੈਂਸਲੇਸ਼ਨ ਅਤੇ ਰਿਫੰਡ ਦੀਆਂ ਸ਼ਰਤਾਂ ਲਾਗੂ ਪਲੇਟਫਾਰਮ ਨਿਯਮਾਂ ਅਤੇ ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ ਅਨੁਸਾਰ ਹੁੰਦੀਆਂ ਹਨ। ਮਦਦ ਲਈ ਹੇਠਾਂ ਸੰਪਰਕ ਕਰੋ।",conH:"ਸੰਪਰਕ ਕਰੋ",conP:"ਐਪ ਦਾ ਨਾਮ: ਦਿਲ ਕੀ ਬਾਤ (Dil Ki Baat)<br>ਸਪੋਰਟ ਈਮੇਲ: Rk00ansari@gmail.com",foot:"© 2026 ਦਿਲ ਕੀ ਬਾਤ। ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।"},
+or:{badge:"ଅଧିକୃତ ଆପ୍ ପୃଷ୍ଠା",lblLang:"ଭାଷା:",title:"Dil Ki Baat",intro:"Dil Ki Baat ଏକ ପଠନ ଏବଂ ଶାୟରୀ ପ୍ଲାଟଫର୍ମ, ଯେଉଁଠାରେ ବ୍ୟବହାରକାରୀ ବିଭିନ୍ନ ଭାଷା ଏବଂ ଅଞ୍ଚଳରେ ଶାୟରୀ ଓ ଷ୍ଟାଟସ୍ ପଢ଼ିପାରିବେ।",aboutH:"ଆମ ବିଷୟରେ ଓ ସେବା",aboutP:"ଏହି ପ୍ଲାଟଫର୍ମ ମାଧ୍ୟମରେ ବ୍ୟବହାରକାରୀଙ୍କୁ ମନୋନୀତ ସଂଗ୍ରହ, ଆରାମଦାୟକ ପଠନ ମୋଡ୍ ଏବଂ ଉପଲବ୍ଧ ସ୍ଥାନରେ ଡିଜିଟାଲ୍ ସବସ୍କ୍ରିପସନ୍ କିମ୍ବା ମେମ୍ବରସିପ୍ ସୁବିଧା ମିଳେ।",privH:"ଗୋପନୀୟତା ନୀତି",privP:"ଆମେ ଆପଣଙ୍କ ଗୋପନୀୟତାକୁ ସମ୍ମାନ କରୁ। ସେବା ଚଳାଇବା, ଅଭିଜ୍ଞତା ଉନ୍ନତ କରିବା ଏବଂ ସହାୟତା ଦେବା ପାଇଁ କେବଳ ଆବଶ୍ୟକ ବୈଷୟିକ ବିବରଣୀ ଓ ସଦସ୍ୟତା ସ୍ଥିତି ବ୍ୟବହାର କରାଯାଏ। ଅନୁମତି ବିନା ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ତୃତୀୟ ପକ୍ଷଙ୍କୁ ବିକ୍ରି ହୁଏ ନାହିଁ।",termsH:"ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ",termsP:"ଆପ୍ ଏବଂ ୱେବସାଇଟ୍ ବ୍ୟବହାର କରିବା ସମୟରେ ବ୍ୟବହାରକାରୀମାନେ ନିଜ ଦେଶର ପ୍ରଯୁଜ୍ୟ ସ୍ଥାନୀୟ ନିୟମ ମାନିବା ଆବଶ୍ୟକ। ବିଷୟବସ୍ତୁ କେବଳ ବ୍ୟକ୍ତିଗତ ପଠନ ଓ ମନୋରଞ୍ଜନ ପାଇଁ; ବିନା ଅନୁମତିରେ ନକଲ କିମ୍ବା ପୁନଃପ୍ରକାଶନ ଅନୁମତିଯୋଗ୍ୟ ନୁହେଁ।",refH:"ରିଫଣ୍ଡ ଓ ବାତିଲ୍ ନୀତି",refP:"ଡିଜିଟାଲ୍ ସବସ୍କ୍ରିପସନ୍ ଏବଂ ଇନ୍-ଆପ୍ ପ୍ଲାନ୍ ପାଇଁ ବାତିଲ୍ ଓ ରିଫଣ୍ଡ ନିୟମ ପ୍ରଯୁଜ୍ୟ ପ୍ଲାଟଫର୍ମ ନିୟମ ଓ ପେମେଣ୍ଟ ସର୍ତ୍ତ ଅନୁସାରେ ହୁଏ। ସହାୟତା ପାଇଁ ତଳେ ଯୋଗାଯୋଗ କରନ୍ତୁ।",conH:"ଯୋଗାଯୋଗ କରନ୍ତୁ",conP:"ଆପ୍ ନାମ: Dil Ki Baat<br>ସପୋର୍ଟ ଇମେଲ୍: Rk00ansari@gmail.com",foot:"© 2026 Dil Ki Baat. ସର୍ବସ୍ୱତ୍ୱ ସଂରକ୍ଷିତ।"},
+as:{badge:"অফিচিয়েল এপ পেজ",lblLang:"ভাষা:",title:"Dil Ki Baat",intro:"Dil Ki Baat হৈছে এক পঠন আৰু শায়ৰী প্লেটফৰ্ম, য'ত ব্যৱহাৰকাৰীসকলে বিভিন্ন ভাষা আৰু অঞ্চলত শায়ৰী আৰু ষ্টেটাছ পঢ়িব পাৰে।",aboutH:"আমাৰ বিষয়ে আৰু সেৱাসমূহ",aboutP:"এই প্লেটফৰ্মৰ জৰিয়তে ব্যৱহাৰকাৰীসকলে নিৰ্বাচিত সংকলন, আৰামদায়ক পঠন ম'ড আৰু উপলব্ধ ক্ষেত্ৰত ডিজিটাল ছাবস্ক্ৰিপশ্বন বা মেম্বাৰশ্বিপৰ সুবিধা লাভ কৰে।",privH:"গোপনীয়তা নীতি",privP:"আমি আপোনাৰ গোপনীয়তাক সন্মান কৰোঁ। সেৱা চলাবলৈ, অভিজ্ঞতা উন্নত কৰিবলৈ আৰু সহায় আগবঢ়াবলৈ কেৱল প্ৰয়োজনীয় কাৰিকৰী তথ্য আৰু সদস্যতাৰ স্থিতি ব্যৱহাৰ কৰা হয়। অনুমতি অবিহনে ব্যক্তিগত তথ্য তৃতীয় পক্ষক বিক্ৰী কৰা নহয়।",termsH:"নিয়ম আৰু চৰ্তসমূহ",termsP:"এপ আৰু ৱেবছাইট ব্যৱহাৰ কৰোঁতে ব্যৱহাৰকাৰীসকলে নিজ দেশৰ প্ৰযোজ্য স্থানীয় আইন মানি চলিব লাগিব। সমল কেৱল ব্যক্তিগত পঠন আৰু মনোৰঞ্জনৰ বাবে; অনুমতি অবিহনে নকল বা পুনঃপ্ৰকাশন নিষিদ্ধ।",refH:"ৰিফাণ্ড আৰু বাতিলকৰণ নীতি",refP:"ডিজিটাল ছাবস্ক্ৰিপশ্বন আৰু ইন-এপ প্লেনৰ বাতিলকৰণ আৰু ৰিফাণ্ডৰ নিয়ম প্ৰযোজ্য প্লেটফৰ্ম নিয়ম আৰু পৰিশোধৰ চৰ্ত অনুসৰি হয়। সহায়ৰ বাবে তলত যোগাযোগ কৰক।",conH:"যোগাযোগ কৰক",conP:"এপৰ নাম: Dil Ki Baat<br>ছাপোৰ্ট ইমেইল: Rk00ansari@gmail.com",foot:"© 2026 Dil Ki Baat. সৰ্বস্বত্ব সংৰক্ষিত।"},
+ur:{badge:"سرکاری ایپ صفحہ",lblLang:"زبان:",title:"دل کی بات",intro:"دل کی بات ایک ریڈنگ اور شاعری پلیٹ فارم ہے جہاں صارفین مختلف زبانوں اور علاقوں میں شاعری اور اسٹیٹس پڑھ سکتے ہیں۔",aboutH:"ہمارے بارے میں اور خدمات",aboutP:"اس پلیٹ فارم کے ذریعے صارفین کو منتخب مجموعے، پڑھنے کے آرام دہ موڈز اور دستیابی کی صورت میں ڈیجیٹل سبسکرپشن یا ممبرشپ تک رسائی ملتی ہے۔",privH:"رازداری کی پالیسی",privP:"ہم آپ کی رازداری کا احترام کرتے ہیں۔ سروس چلانے، تجربہ بہتر بنانے اور مدد فراہم کرنے کے لیے صرف بنیادی تکنیکی تفصیلات اور ممبرشپ کی حالت استعمال کی جاتی ہے۔ اجازت کے بغیر کسی تیسرے فریق کو صارف کا ذاتی ڈیٹا فروخت نہیں کیا جاتا۔",termsH:"شرائط و ضوابط",termsP:"ایپ اور ویب سائٹ استعمال کرتے وقت صارفین کو اپنے ملک کے قابلِ اطلاق مقامی قوانین پر عمل کرنا ہوگا۔ مواد صرف ذاتی مطالعہ اور تفریح کے لیے ہے، بغیر اجازت نقل یا دوبارہ اشاعت ممنوع ہے۔",refH:"ریفنڈ اور منسوخی کی پالیسی",refP:"ڈیجیٹل سبسکرپشن اور ان ایپ پلانز کے لیے منسوخی اور ریفنڈ کی شرائط قابلِ اطلاق پلیٹ فارم قواعد اور ادائیگی کی شرائط کے مطابق ہوتی ہیں۔ مدد کے لیے نیچے رابطہ کریں۔",conH:"رابطہ کریں",conP:"ایپ کا نام: دل کی بات (Dil Ki Baat)<br>سپورٹ ای میل: Rk00ansari@gmail.com",foot:"© 2026 دل کی بات۔ تمام حقوق محفوظ ہیں۔"},
+ar:{badge:"صفحة التطبيق الرسمية",lblLang:"اللغة:",title:"Dil Ki Baat",intro:"تُعد Dil Ki Baat منصة للقراءة والشعر والحالات حيث يمكن للمستخدمين قراءة م
