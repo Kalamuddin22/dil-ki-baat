@@ -5,25 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dil Ki Baat - Shayari &amp; Status</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       font-family: Arial, sans-serif;
       background: #141013;
       color: #f5efe6;
       margin: 0;
       padding: 20px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       background: #1e171c;
       border: 1px solid #3a2b33;
       border-radius: 12px;
       padding: 24px;
     }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: #2c1f27;
+      color: #e6be7a;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .lang-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #281d24;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #473540;
+    }
+    .lang-label {
+      font-size: 13px;
+      color: #e6be7a;
+      font-weight: bold;
+    }
+    select#langSelect {
+      background: #141013;
+      color: #f5efe6;
+      border: 1px solid #6b5260;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+    }
     h1 {
       color: #e6be7a;
-      margin-top: 0;
+      margin-top: 6px;
+      margin-bottom: 10px;
     }
     h2 {
       color: #f0c987;
@@ -31,14 +75,8 @@
       padding-bottom: 6px;
       margin-top: 24px;
     }
-    .badge {
-      display: inline-block;
-      background: #2c1f27;
-      color: #e6be7a;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 13px;
-      margin-bottom: 12px;
+    p, footer {
+      overflow-wrap: anywhere;
     }
     footer {
       margin-top: 28px;
@@ -50,29 +88,243 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="badge">Official App Page</div>
-    <h1>Dil Ki Baat</h1>
-    <p>Dil Ki Baat ek reading aur shayari platform hai jahan users Hindi, English aur Punjabi mein thoughtful shayari aur status padh sakte hain.</p>
+  <div class="container" id="pageRoot">
+    <div class="top-bar">
+      <div class="badge" id="badge-text">Official App Page</div>
+      <div class="lang-box">
+        <label class="lang-label" for="langSelect" id="lang-label">Language:</label>
+        <select id="langSelect" aria-label="Select Language">
+          <option value="en" selected>English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="ur">اردو (Urdu)</option>
+          <option value="ar">العربية (Arabic)</option>
+          <option value="es">Español (Spanish)</option>
+          <option value="fr">Français (French)</option>
+          <option value="de">Deutsch (German)</option>
+          <option value="pt">Português (Portuguese)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="mr">मराठी (Marathi)</option>
+        </select>
+      </div>
+    </div>
 
-    <h2>About &amp; Services</h2>
-    <p>Is platform ke zariye users ko curated shayari collections, reading modes aur digital subscription/membership access milta hai.</p>
+    <h1 id="app-title">Dil Ki Baat</h1>
+    <p id="intro-text">Dil Ki Baat is a reading and shayari platform where users can read thoughtful shayari and status across languages and regions.</p>
 
-    <h2>Privacy Policy</h2>
-    <p>Hum aapki privacy ka samman karte hain. App ka upyog karte samay aapki basic technical jaankari aur membership status keval service chalane aur support dene ke liye istemal hota hai. Hum user ka personal data bina anumati kisi teesre paksh ko nahi bechte.</p>
+    <h2 id="about-title">About &amp; Services</h2>
+    <p id="about-text">Through this platform, users get curated shayari collections, comfortable reading modes, and access to digital subscription or membership plans where available.</p>
 
-    <h2>Terms &amp; Conditions</h2>
-    <p>App aur iski samagri ka upyog keval vyaktigat reading aur entertainment ke liye hai. Content ki nakal ya bina anumati punah-prakashan mana hai.</p>
+    <h2 id="privacy-title">Privacy Policy</h2>
+    <p id="privacy-text">We respect your privacy. Basic technical details and membership status are used only to operate the service, improve user experience, and provide support. We do not sell user personal data to third parties without permission.</p>
 
-    <h2>Refund &amp; Cancellation Policy</h2>
-    <p>Digital subscriptions aur in-app plans ke liye cancellation ya refund niyam applicable platform aur payment terms ke anusaar laagu hote hain. Kisi bhi samasya ke liye neeche diye gaye contact ke madhyam se sampark karein.</p>
+    <h2 id="terms-title">Terms &amp; Conditions</h2>
+    <p id="terms-text">Users must comply with applicable local laws in their country while using the app and website. The app and its content are provided for personal reading and entertainment, and unauthorized copying or republication is not permitted.</p>
 
-    <h2>Contact Us</h2>
-    <p>App Name: Dil Ki Baat<br />Support Email: Rk00ansari@gmail.com</p>
+    <h2 id="refund-title">Refund &amp; Cancellation Policy</h2>
+    <p id="refund-text">Cancellation and refund terms for digital subscriptions and in-app plans follow applicable platform rules, payment terms, and relevant consumer protection guidelines. For assistance, please contact us using the details below.</p>
 
-    <footer>
-      &copy; 2026 Dil Ki Baat. All rights reserved.
-    </footer>
+    <h2 id="contact-title">Contact Us</h2>
+    <p id="contact-text">App Name: Dil Ki Baat<br />Support Email: Rk00ansari@gmail.com</p>
+
+    <footer id="footer-text">&copy; 2026 Dil Ki Baat. All rights reserved.</footer>
   </div>
-</body>
-</html>
+
+  <script>
+    (function () {
+      const EMAIL = "Rk00ansari@gmail.com";
+      const APP_EN = "Dil Ki Baat";
+
+      const CONTENT = {
+        en: {
+          dir: "ltr",
+          langLabel: "Language:",
+          badge: "Official App Page",
+          title: APP_EN,
+          intro: "Dil Ki Baat is a reading and shayari platform where users can read thoughtful shayari and status across languages and regions.",
+          aboutTitle: "About & Services",
+          aboutText: "Through this platform, users get curated shayari collections, comfortable reading modes, and access to digital subscription or membership plans where available.",
+          privacyTitle: "Privacy Policy",
+          privacyText: "We respect your privacy. Basic technical details and membership status are used only to operate the service, improve user experience, and provide support. We do not sell user personal data to third parties without permission.",
+          termsTitle: "Terms & Conditions",
+          termsText: "Users must comply with applicable local laws in their country while using the app and website. The app and its content are provided for personal reading and entertainment, and unauthorized copying or republication is not permitted.",
+          refundTitle: "Refund & Cancellation Policy",
+          refundText: "Cancellation and refund terms for digital subscriptions and in-app plans follow applicable platform rules, payment terms, and relevant consumer protection guidelines. For assistance, please contact us using the details below.",
+          contactTitle: "Contact Us",
+          appLabel: "App Name",
+          appVal: APP_EN,
+          emailLabel: "Support Email",
+          footer: "© 2026 Dil Ki Baat. All rights reserved."
+        },
+        hi: {
+          dir: "ltr",
+          langLabel: "भाषा:",
+          badge: "आधिकारिक ऐप पेज",
+          title: "दिल की बात",
+          intro: "दिल की बात एक रीडिंग और शायरी प्लेटफॉर्म है, जहाँ यूज़र्स अलग-अलग भाषाओं और क्षेत्रों के अनुसार शायरी और स्टेटस पढ़ सकते हैं।",
+          aboutTitle: "हमारे बारे में और सेवाएं",
+          aboutText: "इस प्लेटफॉर्म के माध्यम से यूज़र्स को चुनिंदा शायरी संग्रह, पढ़ने के आरामदायक मोड और जहाँ उपलब्ध हो वहाँ डिजिटल सब्सक्रिप्शन या मेंबरशिप की सुविधा मिलती है।",
+          privacyTitle: "गोपनीयता नीति",
+          privacyText: "हम आपकी गोपनीयता का सम्मान करते हैं। सेवा चलाने, अनुभव बेहतर बनाने और सहायता देने के लिए केवल आवश्यक तकनीकी जानकारी और मेंबरशिप स्थिति का उपयोग किया जाता है। बिना अनुमति किसी तीसरे पक्ष को यूज़र का व्यक्तिगत डेटा नहीं बेचा जाता।",
+          termsTitle: "नियम और शर्तें",
+          termsText: "ऐप और वेबसाइट का उपयोग करते समय यूज़र्स को अपने देश के लागू स्थानीय नियमों का पालन करना होगा। ऐप और इसकी सामग्री केवल व्यक्तिगत पढ़ने और मनोरंजन के लिए है, और बिना अनुमति नकल या दोबारा प्रकाशन मान्य नहीं है।",
+          refundTitle: "रिफंड और कैंसिलेशन नीति",
+          refundText: "डिजिटल सब्सक्रिप्शन और इन-ऐप प्लान के लिए कैंसिलेशन और रिफंड की शर्तें लागू प्लेटफॉर्म नियमों, भुगतान शर्तों और संबंधित उपभोक्ता संरक्षण नियमों के अनुसार होती हैं। सहायता के लिए नीचे दिए गए विवरण पर संपर्क करें।",
+          contactTitle: "संपर्क करें",
+          appLabel: "ऐप का नाम",
+          appVal: "दिल की बात (Dil Ki Baat)",
+          emailLabel: "सपोर्ट ईमेल",
+          footer: "© 2026 दिल की बात। सर्वाधिकार सुरक्षित।"
+        },
+        pa: {
+          dir: "ltr",
+          langLabel: "ਭਾਸ਼ਾ:",
+          badge: "ਅਧਿਕਾਰਤ ਐਪ ਪੇਜ",
+          title: "ਦਿਲ ਕੀ ਬਾਤ",
+          intro: "ਦਿਲ ਕੀ ਬਾਤ ਇੱਕ ਰੀਡਿੰਗ ਅਤੇ ਸ਼ਾਇਰੀ ਪਲੇਟਫਾਰਮ ਹੈ, ਜਿੱਥੇ ਯੂਜ਼ਰਜ਼ ਵੱਖ-ਵੱਖ ਭਾਸ਼ਾਵਾਂ ਅਤੇ ਦੇਸ਼ਾਂ ਦੇ ਅਨੁਸਾਰ ਸ਼ਾਇਰੀ ਅਤੇ ਸਟੇਟਸ ਪੜ੍ਹ ਸਕਦੇ ਹਨ।",
+          aboutTitle: "ਸਾਡੇ ਬਾਰੇ ਅਤੇ ਸੇਵਾਵਾਂ",
+          aboutText: "ਇਸ ਪਲੇਟਫਾਰਮ ਰਾਹੀਂ ਯੂਜ਼ਰਜ਼ ਨੂੰ ਚੁਣੀ ਹੋਈ ਸ਼ਾਇਰੀ, ਪੜ੍ਹਨ ਦੇ ਆਰਾਮਦਾਇਕ ਮੋਡ ਅਤੇ ਜਿੱਥੇ ਉਪਲਬਧ ਹੋਵੇ ਉੱਥੇ ਡਿਜੀਟਲ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਮੈਂਬਰਸ਼ਿਪ ਦੀ ਸਹੂਲਤ ਮਿਲਦੀ ਹੈ।",
+          privacyTitle: "ਗੋਪਨੀਯਤਾ ਨੀਤੀ",
+          privacyText: "ਅਸੀਂ ਤੁਹਾਡੀ ਨਿੱਜਤਾ ਦਾ ਸਤਿਕਾਰ ਕਰਦੇ ਹਾਂ। ਸੇਵਾ ਚਲਾਉਣ, ਅਨੁਭਵ ਬਿਹਤਰ ਬਣਾਉਣ ਅਤੇ ਮਦਦ ਦੇਣ ਲਈ ਸਿਰਫ਼ ਲੋੜੀਂਦੀ ਤਕਨੀਕੀ ਜਾਣਕਾਰੀ ਅਤੇ ਮੈਂਬਰਸ਼ਿਪ ਸਥਿਤੀ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਬਿਨਾਂ ਇਜਾਜ਼ਤ ਕਿਸੇ ਤੀਜੇ ਪੱਖ ਨੂੰ ਯੂਜ਼ਰ ਦਾ ਨਿੱਜੀ ਡਾਟਾ ਨਹੀਂ ਵੇਚਿਆ ਜਾਂਦਾ।",
+          termsTitle: "ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ",
+          termsText: "ਐਪ ਅਤੇ ਵੈੱਬਸਾਈਟ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਸਮੇਂ ਯੂਜ਼ਰਜ਼ ਨੂੰ ਆਪਣੇ ਦੇਸ਼ ਦੇ ਲਾਗੂ ਸਥਾਨਕ ਨਿਯਮਾਂ ਦੀ ਪਾਲਣਾ ਕਰਨੀ ਹੋਵੇਗੀ। ਐਪ ਅਤੇ ਇਸਦੀ ਸਮੱਗਰੀ ਸਿਰਫ਼ ਨਿੱਜੀ ਪੜ੍ਹਨ ਅਤੇ ਮਨੋਰੰਜਨ ਲਈ ਹੈ, ਅਤੇ ਬਿਨਾਂ ਇਜਾਜ਼ਤ ਨਕਲ ਜਾਂ ਮੁੜ-ਪ੍ਰਕਾਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।",
+          refundTitle: "ਰਿਫੰਡ ਅਤੇ ਕੈਂਸਲੇਸ਼ਨ ਨੀਤੀ",
+          refundText: "ਡਿਜੀਟਲ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਅਤੇ ਇਨ-ਐਪ ਪਲਾਨ ਲਈ ਕੈਂਸਲੇਸ਼ਨ ਅਤੇ ਰਿਫੰਡ ਦੀਆਂ ਸ਼ਰਤਾਂ ਲਾਗੂ ਪਲੇਟਫਾਰਮ ਨਿਯਮਾਂ, ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ ਅਤੇ ਸੰਬੰਧਿਤ ਖਪਤਕਾਰ ਸੁਰੱਖਿਆ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਹੁੰਦੀਆਂ ਹਨ। ਮਦਦ ਲਈ ਹੇਠਾਂ ਦਿੱਤੇ ਵੇਰਵੇ 'ਤੇ ਸੰਪਰਕ ਕਰੋ।",
+          contactTitle: "ਸੰਪਰਕ ਕਰੋ",
+          appLabel: "ਐਪ ਦਾ ਨਾਮ",
+          appVal: "ਦਿਲ ਕੀ ਬਾਤ (Dil Ki Baat)",
+          emailLabel: "ਸਪੋਰਟ ਈਮੇਲ",
+          footer: "© 2026 ਦਿਲ ਕੀ ਬਾਤ। ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।"
+        },
+        ur: {
+          dir: "rtl",
+          langLabel: "زبان:",
+          badge: "سرکاری ایپ صفحہ",
+          title: "دل کی بات",
+          intro: "دل کی بات ایک ریڈنگ اور شاعری پلیٹ فارم ہے جہاں صارفین مختلف زبانوں اور علاقوں کے مطابق شاعری اور اسٹیٹس پڑھ سکتے ہیں۔",
+          aboutTitle: "ہمارے بارے میں اور خدمات",
+          aboutText: "اس پلیٹ فارم کے ذریعے صارفین کو منتخب شاعری کے مجموعے، پڑھنے کے آرام دہ موڈز اور دستیابی کی صورت میں ڈیجیٹل سبسکرپشن یا ممبرشپ تک رسائی ملتی ہے۔",
+          privacyTitle: "رازداری کی پالیسی",
+          privacyText: "ہم آپ کی رازداری کا احترام کرتے ہیں۔ سروس چلانے، تجربہ بہتر بنانے اور مدد فراہم کرنے کے لیے صرف بنیادی تکنیکی تفصیلات اور ممبرشپ کی حالت استعمال کی جاتی ہے۔ اجازت کے بغیر کسی تیسرے فریق کو صارف کا ذاتی ڈیٹا فروخت نہیں کیا جاتا۔",
+          termsTitle: "شرائط و ضوابط",
+          termsText: "ایپ اور ویب سائٹ استعمال کرتے وقت صارفین کو اپنے ملک کے قابلِ اطلاق مقامی قوانین پر عمل کرنا ہوگا۔ ایپ اور اس کا مواد صرف ذاتی مطالعہ اور تفریح کے لیے ہے، اور بغیر اجازت نقل یا دوبارہ اشاعت ممنوع ہے۔",
+          refundTitle: "ریفنڈ اور منسوخی کی پالیسی",
+          refundText: "ڈیجیٹل سبسکرپشن اور ان ایپ پلانز کے لیے منسوخی اور ریفنڈ کی شرائط قابلِ اطلاق پلیٹ فارم قواعد، ادائیگی کی شرائط اور متعلقہ صارف تحفظ کے قوانین کے مطابق ہوتی ہیں۔ مدد کے لیے نیچے دی گئی تفصیلات پر رابطہ کریں۔",
+          contactTitle: "رابطہ کریں",
+          appLabel: "ایپ کا نام",
+          appVal: "دل کی بات (Dil Ki Baat)",
+          emailLabel: "سپورٹ ای میل",
+          footer: "© 2026 دل کی بات۔ تمام حقوق محفوظ ہیں۔"
+        },
+        ar: {
+          dir: "rtl",
+          langLabel: "اللغة:",
+          badge: "صفحة التطبيق الرسمية",
+          title: "Dil Ki Baat",
+          intro: "تُعد Dil Ki Baat منصة للقراءة والشعر والحالات حيث يمكن للمستخدمين قراءة محتوى هادف بلغات ومناطق مختلفة.",
+          aboutTitle: "حول والخدمات",
+          aboutText: "من خلال هذه المنصة، يحصل المستخدمون على مجموعات مختارة من الشعر وأوضاع قراءة مريحة وإمكانية الوصول إلى خطط الاشتراك أو العضوية الرقمية عند توفرها.",
+          privacyTitle: "سياسة الخصوصية",
+          privacyText: "نحن نحترم خصوصيتك. تُستخدم البيانات التقنية الأساسية وحالة العضوية فقط لتشغيل الخدمة وتحسين التجربة وتقديم الدعم، ولا نبيع بيانات المستخدم الشخصية لأطراف ثالثة دون إذن.",
+          termsTitle: "الشروط والأحكام",
+          termsText: "يجب على المستخدمين الالتزام بالقوانين المحلية المعمول بها في بلدهم أثناء استخدام التطبيق والموقع. يُخصص التطبيق ومحتواه للقراءة الشخصية والترفيه، ولا يُسمح بالنسخ أو إعادة النشر دون إذن.",
+          refundTitle: "سياسة الاسترداد والإلغاء",
+          refundText: "تخضع شروط الإلغاء والاسترداد للاشتراكات الرقمية والخطط داخل التطبيق لقواعد المنصة المعمول بها وشروط الدفع وإرشادات حماية المستهلك ذات الصلة. للمساعدة، يرجى التواصل عبر التفاصيل أدناه.",
+          contactTitle: "اتصل بنا",
+          appLabel: "اسم التطبيق",
+          appVal: APP_EN,
+          emailLabel: "البريد الإلكتروني للدعم",
+          footer: "© 2026 Dil Ki Baat. جميع الحقوق محفوظة."
+        },
+        es: {
+          dir: "ltr",
+          langLabel: "Idioma:",
+          badge: "Página oficial de la aplicación",
+          title: APP_EN,
+          intro: "Dil Ki Baat es una plataforma de lectura y poesía donde los usuarios pueden leer shayari y estados en distintos idiomas y regiones.",
+          aboutTitle: "Acerca de y servicios",
+          aboutText: "A través de esta plataforma, los usuarios obtienen colecciones seleccionadas, modos de lectura cómodos y acceso a planes de suscripción o membresía digital cuando estén disponibles.",
+          privacyTitle: "Política de privacidad",
+          privacyText: "Respetamos tu privacidad. Los datos técnicos básicos y el estado de membresía se utilizan únicamente para operar el servicio, mejorar la experiencia y brindar soporte. No vendemos datos personales a terceros sin permiso.",
+          termsTitle: "Términos y condiciones",
+          termsText: "Los usuarios deben cumplir con las leyes locales aplicables en su país al usar la aplicación y el sitio web. El contenido es para lectura personal y entretenimiento; no se permite copiar ni republicar sin autorización.",
+          refundTitle: "Política de reembolso y cancelación",
+          refundText: "Las condiciones de cancelación y reembolso para suscripciones digitales y planes dentro de la aplicación siguen las normas de la plataforma, los términos de pago y las directrices de protección al consumidor aplicables. Para ayuda, contáctanos abajo.",
+          contactTitle: "Contáctanos",
+          appLabel: "Nombre de la app",
+          appVal: APP_EN,
+          emailLabel: "Correo de soporte",
+          footer: "© 2026 Dil Ki Baat. Todos los derechos reservados."
+        },
+        fr: {
+          dir: "ltr",
+          langLabel: "Langue :",
+          badge: "Page officielle de l'application",
+          title: APP_EN,
+          intro: "Dil Ki Baat est une plateforme de lecture et de poésie permettant aux utilisateurs de découvrir des textes et statuts selon différentes langues et régions.",
+          aboutTitle: "À propos et services",
+          aboutText: "Grâce à cette plateforme, les utilisateurs accèdent à des sélections de textes, des modes de lecture confortables et des formules d'abonnement ou d'adhésion numérique lorsqu'elles sont disponibles.",
+          privacyTitle: "Politique de confidentialité",
+          privacyText: "Nous respectons votre vie privée. Les informations techniques de base et l'état d'abonnement servent uniquement à faire fonctionner le service, améliorer l'expérience et assurer l'assistance. Aucune donnée personnelle n'est vendue à des tiers sans autorisation.",
+          termsTitle: "Conditions d'utilisation",
+          termsText: "Les utilisateurs doivent respecter les lois locales applicables dans leur pays lors de l'utilisation de l'application et du site. Le contenu est réservé à un usage personnel et de divertissement ; la reproduction sans autorisation est interdite.",
+          refundTitle: "Politique de remboursement et d'annulation",
+          refundText: "Les règles d'annulation et de remboursement des abonnements numériques et offres intégrées suivent les règles de la plateforme, les conditions de paiement et les réglementations applicables. Pour toute aide, contactez-nous ci-dessous.",
+          contactTitle: "Contactez-nous",
+          appLabel: "Nom de l'application",
+          appVal: APP_EN,
+          emailLabel: "E-mail d'assistance",
+          footer: "© 2026 Dil Ki Baat. Tous droits réservés."
+        },
+        de: {
+          dir: "ltr",
+          langLabel: "Sprache:",
+          badge: "Offizielle App-Seite",
+          title: APP_EN,
+          intro: "Dil Ki Baat ist eine Lese- und Poesieplattform, auf der Nutzer Texte und Statusmeldungen über verschiedene Sprachen und Regionen hinweg lesen können.",
+          aboutTitle: "Über uns & Leistungen",
+          aboutText: "Über diese Plattform erhalten Nutzer kuratierte Sammlungen, angenehme Lesemodi sowie – sofern verfügbar – Zugang zu digitalen Abonnements oder Mitgliedschaften.",
+          privacyTitle: "Datenschutzerklärung",
+          privacyText: "Wir respektieren Ihre Privatsphäre. Technische Basisdaten und der Mitgliedschaftsstatus werden nur zum Betrieb des Dienstes, zur Verbesserung der Nutzung und für den Support verwendet. Personenbezogene Daten werden ohne Erlaubnis nicht an Dritte verkauft.",
+          termsTitle: "Allgemeine Geschäftsbedingungen",
+          termsText: "Nutzer müssen bei der Verwendung von App und Website die jeweils geltenden lokalen Gesetze ihres Landes beachten. Inhalte dienen der persönlichen Lektüre und Unterhaltung; unbefugtes Kopieren oder Veröffentlichen ist nicht gestattet.",
+          refundTitle: "Widerrufs- und Erstattungsrichtlinie",
+          refundText: "Regeln für Kündigung und Erstattung digitaler Abonnements und In-App-Pläne richten sich nach den geltenden Plattformbedingungen, Zahlungsbestimmungen und Verbraucherschutzvorschriften. Kontaktmöglichkeiten finden Sie unten.",
+          contactTitle: "Kontakt",
+          appLabel: "App-Name",
+          appVal: APP_EN,
+          emailLabel: "Support-E-Mail",
+          footer: "© 2026 Dil Ki Baat. Alle Rechte vorbehalten."
+        },
+        pt: {
+          dir: "ltr",
+          langLabel: "Idioma:",
+          badge: "Página oficial do aplicativo",
+          title: APP_EN,
+          intro: "Dil Ki Baat é uma plataforma de leitura e poesia onde os usuários podem ler shayari e status em diferentes idiomas e regiões.",
+          aboutTitle: "Sobre e serviços",
+          aboutText: "Por meio desta plataforma, os usuários têm acesso a coleções selecionadas, modos de leitura confortáveis e planos de assinatura ou associação digital quando disponíveis.",
+          privacyTitle: "Política de privacidade",
+          privacyText: "Respeitamos a sua privacidade. Dados técnicos básicos e status de assinatura são usados apenas para operar o serviço, melhorar a experiência e oferecer suporte. Não vendemos dados pessoais a terceiros sem permissão.",
+          termsTitle: "Termos e condições",
+          termsText: "Os usuários devem cumprir as leis locais aplicáveis em seu país ao usar o aplicativo e o site. O conteúdo destina-se à leitura pessoal e entretenimento, sendo proibida a cópia ou republicação sem autorização.",
+          refundTitle: "Política de reembolso e cancelamento",
+          refundText: "As regras de cancelamento e reembolso de assinaturas digitais e planos no aplicativo seguem as normas da plataforma, termos de pagamento e diretrizes de proteção ao consumidor aplicáveis. Para ajuda, fale conosco abaixo.",
+          contactTitle: "Fale conosco",
+          appLabel: "Nome do app",
+          appVal: APP_EN,
+          emailLabel: "E-mail de suporte",
+          footer: "© 2026 Dil Ki Baat. Todos os direitos reservados."
+        },
+        bn: {
+          dir: "ltr",
+          langLabel: "ভাষা:",
+          badge: "অফিসিয়াল অ্যাপ পেজ",
+          title: APP_EN,
+          intro: "Dil Ki Baat একটি রিডিং ও শায়ারি প্ল্যাটফর্ম, যেখানে ব্যবহারকারীরা বিভিন্ন ভাষা ও অঞ্চলের শায়ারি এবং স্ট্যাটাস পড়তে পারেন।",
+          aboutTitle: "পরিচিতি ও সেবাসমূহ",
+          aboutText: "এই প্ল্যাটফর্মের মাধ্যমে ব্যবহারকারীরা নির্বাচিত সংগ্রহ, আরামদায়ক রিডিং মোড এবং প্রাপ্যতা অনুযায়ী ডিজিটাল সাবস্ক্রিপশন বা মেম্বারশিপ সুবিধা পান।",
+          privacyTitle: "গোপনীয়তা নীতি",
+          privacyText: "আমরা আপনার গোপনীয়তাকে সম্মান করি। পরিষেবা পরিচালনা, অভিজ্ঞতা উন্নত করা এবং সহায়তা দেওয়ার জন্য শুধুমাত্র প্রয়োজনীয় কারিগরি তথ্
