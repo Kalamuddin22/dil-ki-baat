@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dil Ki Baat - Shayari &amp; Status</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       font-family: Arial, sans-serif;
       background: #141013;
@@ -43,13 +46,21 @@
       border-radius: 6px;
       padding: 6px 10px;
       font-size: 14px;
+      max-width: 100%;
     }
-    h1 { color: #e6be7a; }
+    h1 {
+      color: #e6be7a;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
     h2 {
       color: #f0c987;
       border-bottom: 1px solid #3a2b33;
       padding-bottom: 6px;
       margin-top: 24px;
+    }
+    p, footer {
+      overflow-wrap: anywhere;
     }
     footer {
       margin-top: 28px;
@@ -61,72 +72,248 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="container" id="pageBox">
     <div class="top-bar">
       <div class="badge"
         data-en="Official App Page"
         data-hi="आधिकारिक ऐप पेज"
+        data-bn="অফিসিয়াল অ্যাপ পেজ"
+        data-mr="अधिकृत अ‍ॅप पान"
+        data-te="అధికారిక యాప్ పేజీ"
+        data-ta="அதிகாரப்பூர்வ செயலி பக்கம்"
+        data-gu="અધિકૃત એપ પેજ"
+        data-kn="ಅಧಿಕೃತ ಆ್ಯಪ್ ಪುಟ"
+        data-ml="ഔദ്യോഗിക ആപ്പ് പേജ്"
         data-pa="ਅਧਿਕਾਰਤ ਐਪ ਪੇਜ"
-        data-te="అధికారిక యాప్ పేజీ">Official App Page</div>
+        data-or="ଅଧିକೃತ ଆପ୍ ପୃଷ୍ଠା"
+        data-as="অফিচিয়েল এপ পেজ"
+        data-ur="سرکاری ایپ صفحہ"
+        data-ar="صفحة التطبيق الرسمية"
+        data-es="Página oficial de la app"
+        data-fr="Page officielle de l'app"
+        data-de="Offizielle App-Seite"
+        data-pt="Página oficial do app"
+        data-ru="Официальная страница приложения"
+        data-ja="公式アプリページ"
+        data-zh="官方应用页面"
+        data-id="Halaman Resmi Aplikasi"
+        data-tr="Resmi Uygulama Sayfası">Official App Page</div>
 
       <div>
-        <label for="langSelect" style="color:#e6be7a;font-weight:bold;margin-right:6px;">Language:</label>
+        <label for="langSelect"
+          data-en="Language:"
+          data-hi="भाषा:"
+          data-bn="ভাষা:"
+          data-mr="भाषा:"
+          data-te="భాష:"
+          data-ta="மொழி:"
+          data-gu="ભાષા:"
+          data-kn="ಭಾಷೆ:"
+          data-ml="ഭാഷ:"
+          data-pa="ਭਾਸ਼ਾ:"
+          data-or="ଭାଷା:"
+          data-as="ভাষা:"
+          data-ur="زبان:"
+          data-ar="اللغة:"
+          data-es="Idioma:"
+          data-fr="Langue :"
+          data-de="Sprache:"
+          data-pt="Idioma:"
+          data-ru="Язык:"
+          data-ja="言語:"
+          data-zh="语言:"
+          data-id="Bahasa:"
+          data-tr="Dil:"
+          style="color:#e6be7a;font-weight:bold;margin-right:6px;">Language:</label>
         <select id="langSelect" onchange="switchLang(this.value)">
-          <option value="en">English</option>
+          <option value="en" selected>English</option>
           <option value="hi">हिन्दी (Hindi)</option>
-          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="mr">मराठी (Marathi)</option>
           <option value="te">తెలుగు (Telugu)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+          <option value="as">অসমীয়া (Assamese)</option>
+          <option value="ur">اردو (Urdu)</option>
+          <option value="ar">العربية (Arabic)</option>
+          <option value="es">Español (Spanish)</option>
+          <option value="fr">Français (French)</option>
+          <option value="de">Deutsch (German)</option>
+          <option value="pt">Português (Portuguese)</option>
+          <option value="ru">Русский (Russian)</option>
+          <option value="ja">日本語 (Japanese)</option>
+          <option value="zh">中文 (Chinese)</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="tr">Türkçe (Turkish)</option>
         </select>
       </div>
     </div>
 
-    <h1 data-en="Dil Ki Baat" data-hi="दिल की बात" data-pa="ਦਿਲ ਕੀ ਬਾਤ" data-te="Dil Ki Baat">Dil Ki Baat</h1>
+    <h1
+      data-en="Dil Ki Baat"
+      data-hi="दिल की बात"
+      data-bn="Dil Ki Baat"
+      data-mr="दिल की बात"
+      data-te="Dil Ki Baat"
+      data-ta="Dil Ki Baat"
+      data-gu="Dil Ki Baat"
+      data-kn="Dil Ki Baat"
+      data-ml="Dil Ki Baat"
+      data-pa="ਦਿਲ ਕੀ ਬਾਤ"
+      data-or="Dil Ki Baat"
+      data-as="Dil Ki Baat"
+      data-ur="دل کی بات"
+      data-ar="Dil Ki Baat"
+      data-es="Dil Ki Baat"
+      data-fr="Dil Ki Baat"
+      data-de="Dil Ki Baat"
+      data-pt="Dil Ki Baat"
+      data-ru="Dil Ki Baat"
+      data-ja="Dil Ki Baat"
+      data-zh="Dil Ki Baat"
+      data-id="Dil Ki Baat"
+      data-tr="Dil Ki Baat">Dil Ki Baat</h1>
 
-    <p data-en="Dil Ki Baat is a reading and shayari platform where users can read thoughtful shayari and status across languages and regions."
-       data-hi="दिल की बात एक रीडिंग और शायरी प्लेटफॉर्म है, जहाँ यूज़र्स अलग-अलग भाषाओं में शायरी और स्टेटस पढ़ सकते हैं।"
-       data-pa="ਦਿਲ ਕੀ ਬਾਤ ਇੱਕ ਰੀਡਿੰਗ ਅਤੇ ਸ਼ਾਇਰੀ ਪਲੇਟਫਾਰਮ ਹੈ, ਜਿੱਥੇ ਯੂਜ਼ਰਜ਼ ਵੱਖ-ਵੱਖ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਸ਼ਾਇਰੀ ਅਤੇ ਸਟੇਟਸ ਪੜ੍ਹ ਸਕਦੇ ਹਨ।"
-       data-te="Dil Ki Baat అనేది వివిధ భాషలలో షాయరీ మరియు స్టేటస్‌లు చదవగల పఠన వేదిక.">Dil Ki Baat is a reading and shayari platform where users can read thoughtful shayari and status across languages and regions.</p>
+    <p
+      data-en="Dil Ki Baat is a reading and shayari platform where users can read thoughtful shayari and status across languages and regions."
+      data-hi="दिल की बात एक रीडिंग और शायरी प्लेटफॉर्म है, जहाँ यूज़र्स अलग-अलग भाषाओं और क्षेत्रों में शायरी और स्टेटस पढ़ सकते हैं।"
+      data-bn="Dil Ki Baat একটি রিডিং ও শায়ারি প্ল্যাটফর্ম, যেখানে ব্যবহারকারীরা বিভিন্ন ভাষা ও অঞ্চলের শায়ারি এবং স্ট্যাটাস পড়তে পারেন।"
+      data-mr="दिल की बात हे एक वाचन आणि शायरी प्लॅटफॉर्म आहे, जिथे वापरकर्ते विविध भाषा व प्रदेशांनुसार शायरी आणि स्टेटस वाचू शकतात."
+      data-te="Dil Ki Baat అనేది వివిధ భాషలు మరియు ప్రాంతాలకు చెందిన వినియోగదారులు షాయరీ మరియు స్టేటస్‌లు చదవగల పఠన వేదిక."
+      data-ta="Dil Ki Baat என்பது பல்வேறு மொழிகள் மற்றும் பகுதிகளைச் சேர்ந்த பயனர்கள் ஷாயரி மற்றும் ஸ்டேட்டஸ்களைப் படிக்கும் வாசிப்புத் தளமாகும்."
+      data-gu="Dil Ki Baat એ એક વાંચન અને શાયરી પ્લેટફોર્મ છે, જ્યાં યુઝર્સ વિવિધ ભાષાઓ અને વિસ્તારોમાં શાયરી અને સ્ટેટસ વાંચી શકે છે."
+      data-kn="Dil Ki Baat ವಿವಿಧ ಭಾಷೆಗಳು ಮತ್ತು ಪ್ರದೇಶಗಳ ಬಳಕೆದಾರರು ಶಾಯರಿ ಮತ್ತು ಸ್ಟೇಟಸ್‌ಗಳನ್ನು ಓದಬಹುದಾದ ಓದುವ ವೇದಿಕೆಯಾಗಿದೆ."
+      data-ml="Dil Ki Baat വിവിധ ഭാഷകളിലെയും പ്രദേശങ്ങളിലെയും ഉപയോക്താക്കൾക്ക് ഷായരിയും സ്റ്റാറ്റസുകളും വായിക്കാനാകുന്ന ഒരു വായനാ പ്ലാറ്റ്‌ഫോമാണ്."
+      data-pa="ਦਿਲ ਕੀ ਬਾਤ ਇੱਕ ਰੀਡਿੰਗ ਅਤੇ ਸ਼ਾਇਰੀ ਪਲੇਟਫਾਰਮ ਹੈ, ਜਿੱਥੇ ਯੂਜ਼ਰਜ਼ ਵੱਖ-ਵੱਖ ਭਾਸ਼ਾਵਾਂ ਅਤੇ ਦੇਸ਼ਾਂ ਵਿੱਚ ਸ਼ਾਇਰੀ ਅਤੇ ਸਟੇਟਸ ਪੜ੍ਹ ਸਕਦੇ ਹਨ।"
+      data-or="Dil Ki Baat ଏକ ପଠନ ଏବଂ ଶାୟରୀ ପ୍ଲାଟଫର୍ମ, ଯେଉଁଠାରେ ବ୍ୟବହାରକାରୀ ବିଭିନ୍ନ ଭାଷା ଏବଂ ଅଞ୍ଚଳରେ ଶାୟରୀ ଓ ଷ୍ଟାଟସ୍ ପଢ଼ିପାରିବେ।"
+      data-as="Dil Ki Baat হৈছে এক পঠন আৰু শায়ৰী প্লেটফৰ্ম, য'ত ব্যৱহাৰকাৰীসকলে বিভিন্ন ভাষা আৰু অঞ্চলত শায়ৰী আৰু ষ্টেটাছ পঢ়িব পাৰে।"
+      data-ur="دل کی بات ایک ریڈنگ اور شاعری پلیٹ فارم ہے، جہاں صارفین مختلف زبانوں اور علاقوں میں شاعری اور اسٹیٹس پڑھ سکتے ہیں۔"
+      data-ar="تُعد Dil Ki Baat منصة للقراءة والشعر والحالات حيث يمكن للمستخدمين قراءة محتوى هادف بلغات ومناطق مختلفة."
+      data-es="Dil Ki Baat es una plataforma de lectura y poesía donde los usuarios pueden leer shayari y estados en distintos idiomas y regiones."
+      data-fr="Dil Ki Baat est une plateforme de lecture et de poésie permettant aux utilisateurs de lire des textes et statuts selon différentes langues et régions."
+      data-de="Dil Ki Baat ist eine Lese- und Poesieplattform, auf der Nutzer Texte und Statusmeldungen über verschiedene Sprachen und Regionen hinweg lesen können."
+      data-pt="Dil Ki Baat é uma plataforma de leitura e poesia onde os usuários podem ler shayari e status em diferentes idiomas e regiões."
+      data-ru="Dil Ki Baat — это платформа для чтения и поэзии, где пользователи могут читать тексты и статусы на разных языках и в разных регионах."
+      data-ja="Dil Ki Baat は、さまざまな言語や地域で詩やステータスを読める読書プラットフォームです。"
+      data-zh="Dil Ki Baat 是一个阅读和诗句平台，用户可以在不同语言和地区阅读诗句与状态。"
+      data-id="Dil Ki Baat adalah platform bacaan dan puisi tempat pengguna dapat membaca shayari serta status di berbagai bahasa dan wilayah."
+      data-tr="Dil Ki Baat, kullanıcıların farklı dillerde ve bölgelerde şiir ve durum metinleri okuyabileceği bir okuma ve şiir platformudur.">Dil Ki Baat is a reading and shayari platform where users can read thoughtful shayari and status across languages and regions.</p>
 
-    <h2 data-en="About &amp; Services" data-hi="हमारे बारे में और सेवाएं" data-pa="ਸਾਡੇ ਬਾਰੇ ਅਤੇ ਸੇਵਾਵਾਂ" data-te="గురించి &amp; సేవలు">About &amp; Services</h2>
-    <p data-en="Through this platform, users get curated shayari collections, comfortable reading modes, and access to digital subscription or membership plans where available."
-       data-hi="इस प्लेटफॉर्म के माध्यम से यूज़र्स को चुनिंदा शायरी संग्रह, पढ़ने के आरामदायक मोड और डिजिटल सब्सक्रिप्शन या मेंबरशिप की सुविधा मिलती है।"
-       data-pa="ਇਸ ਪਲੇਟਫਾਰਮ ਰਾਹੀਂ ਯੂਜ਼ਰਜ਼ ਨੂੰ ਚੁਣੀ ਹੋਈ ਸ਼ਾਇਰੀ, ਪੜ੍ਹਨ ਦੇ ਆਸਾਨ ਮੋਡ ਅਤੇ ਡਿਜੀਟਲ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਮੈਂਬਰਸ਼ਿਪ ਦੀ ਸਹੂਲਤ ਮਿਲਦੀ ਹੈ।"
-       data-te="ఈ వేదిక ద్వారా వినియోగదారులకు ఎంపిక చేసిన షాయరీ సేకరణలు, సౌకర్యవంతమైన పఠన మోడ్‌లు మరియు డిజిటల్ సబ్‌స్క్రిప్షన్ సౌకర్యాలు లభిస్తాయి.">Through this platform, users get curated shayari collections, comfortable reading modes, and access to digital subscription or membership plans where available.</p>
+    <h2
+      data-en="About &amp; Services"
+      data-hi="हमारे बारे में और सेवाएं"
+      data-bn="পরিচিতি ও সেবাসমূহ"
+      data-mr="आमच्याबद्दल आणि सेवा"
+      data-te="గురించి &amp; సేవలు"
+      data-ta="பற்றி &amp; சேவைகள்"
+      data-gu="અમારા વિશે અને સેવાઓ"
+      data-kn="ನಮ್ಮ ಬಗ್ಗೆ ಮತ್ತು ಸೇವೆಗಳು"
+      data-ml="ഞങ്ങളെക്കുറിച്ചും സേവനങ്ങളും"
+      data-pa="ਸਾਡੇ ਬਾਰੇ ਅਤੇ ਸੇਵਾਵਾਂ"
+      data-or="ଆମ ବିଷୟରେ ଓ ସେବା"
+      data-as="আমাৰ বিষয়ে আৰু সেৱাসমূহ"
+      data-ur="ہمارے بارے میں اور خدمات"
+      data-ar="حول والخدمات"
+      data-es="Acerca de y servicios"
+      data-fr="À propos et services"
+      data-de="Über uns &amp; Leistungen"
+      data-pt="Sobre e serviços"
+      data-ru="О нас и сервисы"
+      data-ja="概要とサービス"
+      data-zh="关于与服务"
+      data-id="Tentang &amp; Layanan"
+      data-tr="Hakkında ve Hizmetler">About &amp; Services</h2>
+    <p
+      data-en="Through this platform, users get curated shayari collections, comfortable reading modes, and access to digital subscription or membership plans where available."
+      data-hi="इस प्लेटफॉर्म के माध्यम से यूज़र्स को चुनिंदा शायरी संग्रह, पढ़ने के आरामदायक मोड और जहाँ उपलब्ध हो वहाँ डिजिटल सब्सक्रिप्शन या मेंबरशिप की सुविधा मिलती है।"
+      data-bn="এই প্ল্যাটফর্মের মাধ্যমে ব্যবহারকারীরা নির্বাচিত সংগ্রহ, আরামদায়ক রিডিং মোড এবং প্রাপ্যতা অনুযায়ী ডিজিটাল সাবস্ক্রিপশন বা মেম্বারশিপ সুবিধা পান।"
+      data-mr="या प्लॅटफॉर्मद्वारे वापरकर्त्यांना निवडक संग्रह, सोयीस्कर वाचन मोड आणि उपलब्ध असल्यास डिजिटल सबस्क्रिप्शन किंवा मेंबरशिप सुविधा मिळते."
+      data-te="ఈ వేదిక ద్వారా వినియోగదారులకు ఎంపిక చేసిన సేకరణలు, సౌకర్యవంతమైన పఠన మోడ్‌లు మరియు అందుబాటులో ఉన్నచోట డిజిటల్ సబ్‌స్క్రిప్షన్ లేదా మెంబర్‌షిప్ సౌకర్యాలు లభిస్తాయి."
+      data-ta="இந்தத் தளத்தின் மூலம் தேர்ந்தெடுக்கப்பட்ட தொகுப்புகள், வசதியான வாசிப்பு முறைகள் மற்றும் கிடைக்கும்போது டிஜிட்டல் சந்தா அல்லது உறுப்பினர் திட்டங்களைப் பயனர்கள் பெறலாம்."
+      data-gu="આ પ્લેટફોર્મ દ્વારા યુઝર્સને પસંદગીના સંગ્રહ, વાંચનના સરળ મોડ અને ઉપલબ્ધ હોય ત્યાં ડિજિટલ સબ્સ્ક્રિપ્શન અથવા મેમ્બરશિપ સુવિધા મળે છે."
+      data-kn="ಈ ವೇದಿಕೆಯ ಮೂಲಕ ಬಳಕೆದಾರರಿಗೆ ಆಯ್ದ ಸಂಗ್ರಹಗಳು, ಆರಾಮದಾಯಕ ಓದುವ ಮೋಡ್‌ಗಳು ಮತ್ತು ಲಭ್ಯವಿರುವಲ್ಲಿ ಡಿಜಿಟಲ್ ಚಂದಾದಾರಿಕೆ ಅಥವಾ ಸದಸ್ಯತ್ವ ಯೋಜನೆಗಳು ದೊರೆಯುತ್ತವೆ."
+      data-ml="ഈ പ്ലാറ്റ്‌ഫോമിലൂടെ ഉപയോക്താക്കൾക്ക് തിരഞ്ഞെടുത്ത ശേഖരങ്ങൾ, സൗകര്യപ്രദമായ വായനാ രീതികൾ, ലഭ്യമാകുമ്പോൾ ഡിജിറ്റൽ സബ്‌സ്‌ക്രിപ്ഷൻ അല്ലെങ്കിൽ മെമ്പർഷിപ്പ് പ്ലാനുകൾ എന്നിവ ലഭിക്കും."
+      data-pa="ਇਸ ਪਲੇਟਫਾਰਮ ਰਾਹੀਂ ਯੂਜ਼ਰਜ਼ ਨੂੰ ਚੁਣੀ ਹੋਈ ਸ਼ਾਇਰੀ, ਪੜ੍ਹਨ ਦੇ ਆਸਾਨ ਮੋਡ ਅਤੇ ਜਿੱਥੇ ਉਪਲਬਧ ਹੋਵੇ ਉੱਥੇ ਡਿਜੀਟਲ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਮੈਂਬਰਸ਼ਿਪ ਦੀ ਸਹੂਲਤ ਮਿਲਦੀ ਹੈ।"
+      data-or="ଏହି ପ୍ଲାଟଫର୍ମ ମାଧ୍ୟମରେ ବ୍ୟବହାରକାରୀଙ୍କୁ ମନୋନୀତ ସଂଗ୍ରହ, ଆରାମଦାୟକ ପଠନ ମୋଡ୍ ଏବଂ ଉପଲବ୍ଧ ସ୍ଥାନରେ ଡିଜିଟାଲ୍ ସବସ୍କ୍ରିପସନ୍ କିମ୍ବା ମେମ୍ବରସିପ୍ ସୁବିଧା ମିଳେ।"
+      data-as="এই প্লেটফৰ্মৰ জৰিয়তে ব্যৱহাৰকাৰীসকলে নিৰ্বাচিত সংকলন, আৰামদায়ক পঠন ম'ড আৰু উপলব্ধ ক্ষেত্ৰত ডিজিটাল ছাবস্ক্ৰিপশ্বন বা মেম্বাৰশ্বিপৰ সুবিধা লাভ কৰে।"
+      data-ur="اس پلیٹ فارم کے ذریعے صارفین کو منتخب مجموعے، پڑھنے کے آرام دہ موڈز اور دستیابی کی صورت میں ڈیجیٹل سبسکرپشن یا ممبرشپ تک رسائی ملتی ہے۔"
+      data-ar="من خلال هذه المنصة، يحصل المستخدمون على مجموعات مختارة وأوضاع قراءة مريحة وإمكانية الوصول إلى خطط الاشتراك أو العضوية الرقمية عند توفرها."
+      data-es="A través de esta plataforma, los usuarios obtienen colecciones seleccionadas, modos de lectura cómodos y acceso a planes de suscripción o membresía digital cuando estén disponibles."
+      data-fr="Grâce à cette plateforme, les utilisateurs accèdent à des sélections de textes, des modes de lecture confortables et des formules d'abonnement ou d'adhésion numérique lorsqu'elles sont disponibles."
+      data-de="Über diese Plattform erhalten Nutzer kuratierte Sammlungen, angenehme Lesemodi sowie – sofern verfügbar – Zugang zu digitalen Abonnements oder Mitgliedschaften."
+      data-pt="Por meio desta plataforma, os usuários têm acesso a coleções selecionadas, modos de leitura confortáveis e planos de assinatura ou associação digital quando disponíveis."
+      data-ru="На этой платформе пользователям доступны подборки текстов, удобные режимы чтения и, при наличии, цифровые подписки или членство."
+      data-ja="このプラットフォームを通じて、厳選されたコレクションや快適な閲覧モード、利用可能な場合はデジタルサブスクリプションやメンバーシップを利用できます。"
+      data-zh="通过该平台，用户可获得精选内容、舒适的阅读模式，以及在可用时访问数字订阅或会员计划。"
+      data-id="Melalui platform ini, pengguna mendapatkan koleksi pilihan, mode baca yang nyaman, serta akses ke paket langganan atau keanggotaan digital jika tersedia."
+      data-tr="Bu platform aracılığıyla kullanıcılar seçili içeriklere, rahat okuma modlarına ve sunulduğu yerlerde dijital abonelik veya üyelik planlarına erişebilir.">Through this platform, users get curated shayari collections, comfortable reading modes, and access to digital subscription or membership plans where available.</p>
 
-    <h2 data-en="Privacy Policy" data-hi="गोपनीयता नीति" data-pa="ਗੋਪਨੀਯਤਾ ਨੀਤੀ" data-te="గోప్యతా విధానం">Privacy Policy</h2>
-    <p data-en="We respect your privacy. Basic technical details and membership status are used only to operate the service and provide support. We do not sell user personal data to third parties without permission."
-       data-hi="हम आपकी गोपनीयता का सम्मान करते हैं। सेवा चलाने और सहायता देने के लिए केवल आवश्यक तकनीकी जानकारी और मेंबरशिप स्थिति का उपयोग किया जाता है। बिना अनुमति किसी तीसरे पक्ष को व्यक्तिगत डेटा नहीं बेचा जाता।"
-       data-pa="ਅਸੀਂ ਤੁਹਾਡੀ ਨਿੱਜਤਾ ਦਾ ਸਤਿਕਾਰ ਕਰਦੇ ਹਾਂ। ਸੇਵਾ ਚਲਾਉਣ ਅਤੇ ਮਦਦ ਦੇਣ ਲਈ ਸਿਰਫ਼ ਲੋੜੀਂਦੀ ਤਕਨੀਕੀ ਜਾਣਕਾਰੀ ਅਤੇ ਮੈਂਬਰਸ਼ਿਪ ਸਥਿਤੀ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਬਿਨਾਂ ਇਜਾਜ਼ਤ ਨਿੱਜੀ ਡਾਟਾ ਨਹੀਂ ਵੇਚਿਆ ਜਾਂਦਾ।"
-       data-te="మేము మీ గోప్యతను గౌరవిస్తాము. సేవను నిర్వహించడానికి మరియు సహాయం అందించడానికి ప్రాథమిక సాంకేతిక వివరాలు మాత్రమే ఉపయోగించబడతాయి. అనుమతి లేకుండా వ్యక్తిగత డేటాను విక్రయించము.">We respect your privacy. Basic technical details and membership status are used only to operate the service and provide support. We do not sell user personal data to third parties without permission.</p>
+    <h2
+      data-en="Privacy Policy"
+      data-hi="गोपनीयता नीति"
+      data-bn="গোপনীয়তা নীতি"
+      data-mr="गोपनीयता धोरण"
+      data-te="గోప్యతా విధానం"
+      data-ta="தனியுரிமைக் கொள்கை"
+      data-gu="ગોપનીયતા નીતિ"
+      data-kn="ಗೌಪ್ಯತೆ ನೀತಿ"
+      data-ml="സ്വകാര്യതാ നയം"
+      data-pa="ਗੋਪਨੀਯਤਾ ਨੀਤੀ"
+      data-or="ଗୋପନୀୟତା ନୀତି"
+      data-as="গোপনীয়তা নীতি"
+      data-ur="رازداری کی پالیسی"
+      data-ar="سياسة الخصوصية"
+      data-es="Política de privacidad"
+      data-fr="Politique de confidentialité"
+      data-de="Datenschutzerklärung"
+      data-pt="Política de privacidade"
+      data-ru="Политика конфиденциальности"
+      data-ja="プライバシーポリシー"
+      data-zh="隐私政策"
+      data-id="Kebijakan Privasi"
+      data-tr="Gizlilik Politikası">Privacy Policy</h2>
+    <p
+      data-en="We respect your privacy. Basic technical details and membership status are used only to operate the service, improve user experience, and provide support. We do not sell user personal data to third parties without permission."
+      data-hi="हम आपकी गोपनीयता का सम्मान करते हैं। सेवा चलाने, अनुभव बेहतर बनाने और सहायता देने के लिए केवल आवश्यक तकनीकी जानकारी और मेंबरशिप स्थिति का उपयोग किया जाता है। बिना अनुमति किसी तीसरे पक्ष को व्यक्तिगत डेटा नहीं बेचा जाता।"
+      data-bn="আমরা আপনার গোপনীয়তাকে সম্মান করি। পরিষেবা পরিচালনা, অভিজ্ঞতা উন্নত করা এবং সহায়তা দেওয়ার জন্য শুধুমাত্র প্রয়োজনীয় কারিগরি তথ্য ও মেম্বারশিপ অবস্থা ব্যবহার করা হয়। অনুমতি ছাড়া তৃতীয় পক্ষের কাছে ব্যক্তিগত ডেটা বিক্রি করা হয় না।"
+      data-mr="आम्ही तुमच्या गोपनीयतेचा आदर करतो. सेवा चालवण्यासाठी, अनुभव सुधारण्यासाठी आणि मदत देण्यासाठी केवळ आवश्यक तांत्रिक माहिती व मेंबरशिप स्थिती वापरली जाते. परवानगीशिवाय वैयक्तिक डेटा तृतीय पक्षाला विकला जात नाही."
+      data-te="మేము మీ గోప్యతను గౌరవిస్తాము. సేవను నిర్వహించడానికి, అనుభవాన్ని మెరుగుపరచడానికి మరియు సహాయం అందించడానికి ప్రాథమిక సాంకేతిక వివరాలు మరియు మెంబర్‌షిప్ స్థితి మాత్రమే ఉపయోగించబడతాయి. అనుమతి లేకుండా వ్యక్తిగత డేటాను మూడవ పక్షాలకు విక్రయించము."
+      data-ta="உங்கள் தனியுரிமையை நாங்கள் மதிக்கிறோம். சேவையை இயக்கவும், அனுபவத்தை மேம்படுத்தவும், உதவி வழங்கவும் அடிப்படைத் தொழில்நுட்ப விவரங்கள் மற்றும் உறுப்பினர் நிலை மட்டுமே பயன்படுத்தப்படும். அனுமதியின்றி தனிப்பட்ட தரவு மூன்றாம் தரப்பினருக்கு விற்கப்படாது."
+      data-gu="અમે તમારી ગોપનીયતાનો આદર કરીએ છીએ. સેવા ચલાવવા, અનુભવ સુધારવા અને મદદ આપવા માટે માત્ર જરૂરી ટેકનિકલ વિગતો અને મેમ્બરશિપ સ્થિતિનો ઉપયોગ થાય છે. પરવાનગી વગર વ્યક્તિગત ડેટા ત્રીજા પક્ષને વેચવામાં આવતો નથી."
+      data-kn="ನಿಮ್ಮ ಗೌಪ್ಯತೆಯನ್ನು ನಾವು ಗೌರವಿಸುತ್ತೇವೆ. ಸೇವೆಯನ್ನು ನಿರ್ವಹಿಸಲು, ಅನುಭವವನ್ನು ಸುಧಾರಿಸಲು ಮತ್ತು ನೆರವು ನೀಡಲು ಅಗತ್ಯವಾದ ತಾಂತ್ರಿಕ ವಿವರಗಳು ಮತ್ತು ಸದಸ್ಯತ್ವ ಸ್ಥಿತಿಯನ್ನು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ಅನುಮತಿಯಿಲ್ಲದೆ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಮೂರನೇ ವ್ಯಕ್ತಿಗಳಿಗೆ ಮಾರಾಟ ಮಾಡಲಾಗುವುದಿಲ್ಲ."
+      data-ml="ഞങ്ങൾ നിങ്ങളുടെ സ്വകാര്യതയെ മാനിക്കുന്നു. സേവനം പ്രവർത്തിപ്പിക്കാനും അനുഭവം മെച്ചപ്പെടുത്താനും സഹായം നൽകാനും അടിസ്ഥാന സാങ്കേതിക വിവരങ്ങളും അംഗത്വ നിലയും മാത്രമാണ് ഉപയോഗിക്കുന്നത്. അനുമതിയില്ലാതെ വ്യക്തിഗത വിവരങ്ങൾ മൂന്നാം കക്ഷികൾക്ക് വിൽക്കുന്നതല്ല."
+      data-pa="ਅਸੀਂ ਤੁਹਾਡੀ ਨਿੱਜਤਾ ਦਾ ਸਤਿਕਾਰ ਕਰਦੇ ਹਾਂ। ਸੇਵਾ ਚਲਾਉਣ, ਅਨੁਭਵ ਬਿਹਤਰ ਬਣਾਉਣ ਅਤੇ ਮਦਦ ਦੇਣ ਲਈ ਸਿਰਫ਼ ਲੋੜੀਂਦੀ ਤਕਨੀਕੀ ਜਾਣਕਾਰੀ ਅਤੇ ਮੈਂਬਰਸ਼ਿਪ ਸਥਿਤੀ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਬਿਨਾਂ ਇਜਾਜ਼ਤ ਨਿੱਜੀ ਡਾਟਾ ਨਹੀਂ ਵੇਚਿਆ ਜਾਂਦਾ।"
+      data-or="ଆମେ ଆପଣଙ୍କ ଗୋପନୀୟତାକୁ ସମ୍ମାନ କରୁ। ସେବା ଚଳାଇବା, ଅଭିଜ୍ଞତା ଉନ୍ନତ କରିବା ଏବଂ ସହାୟତା ଦେବା ପାଇଁ କେବଳ ଆବଶ୍ୟକ ବୈଷୟିକ ବିବରଣୀ ଓ ସଦସ୍ୟତା ସ୍ଥିତି ବ୍ୟବହାର କରାଯାଏ। ଅନୁମତି ବିନା ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ତୃତୀୟ ପକ୍ଷଙ୍କୁ ବିକ୍ରି ହୁଏ ନାହିଁ।"
+      data-as="আমি আপোনাৰ গোপনীয়তাক সন্মান কৰোঁ। সেৱা চলাবলৈ, অভিজ্ঞতা উন্নত কৰিবলৈ আৰু সহায় আগবঢ়াবলৈ কেৱল প্ৰয়োজনীয় কাৰিকৰী তথ্য আৰু সদস্যতাৰ স্থিতি ব্যৱহাৰ কৰা হয়। অনুমতি অবিহনে ব্যক্তিগত তথ্য তৃতীয় পক্ষক বিক্ৰী কৰা নহয়।"
+      data-ur="ہم آپ کی رازداری کا احترام کرتے ہیں۔ سروس چلانے، تجربہ بہتر بنانے اور مدد فراہم کرنے کے لیے صرف بنیادی تکنیکی تفصیلات اور ممبرشپ کی حالت استعمال کی جاتی ہے۔ اجازت کے بغیر کسی تیسرے فریق کو ذاتی ڈیٹا فروخت نہیں کیا جاتا۔"
+      data-ar="نحن نحترم خصوصيتك. تُستخدم البيانات التقنية الأساسية وحالة العضوية فقط لتشغيل الخدمة وتحسين التجربة وتقديم الدعم، ولا نبيع بيانات المستخدم الشخصية لأطراف ثالثة دون إذن."
+      data-es="Respetamos tu privacidad. Los datos técnicos básicos y el estado de membresía se utilizan únicamente para operar el servicio, mejorar la experiencia y brindar soporte. No vendemos datos personales a terceros sin permiso."
+      data-fr="Nous respectons votre vie privée. Les informations techniques de base et l'état d'abonnement servent uniquement à faire fonctionner le service, améliorer l'expérience et assurer l'assistance. Aucune donnée personnelle n'est vendue à des tiers sans autorisation."
+      data-de="Wir respektieren Ihre Privatsphäre. Technische Basisdaten und der Mitgliedschaftsstatus werden nur zum Betrieb des Dienstes, zur Verbesserung der Nutzung und für den Support verwendet. Personenbezogene Daten werden ohne Erlaubnis nicht an Dritte verkauft."
+      data-pt="Respeitamos a sua privacidade. Dados técnicos básicos e status de assinatura são usados apenas para operar o serviço, melhorar a experiência e oferecer suporte. Não vendemos dados pessoais a terceiros sem permissão."
+      data-ru="Мы уважаем вашу конфиденциальность. Базовые технические данные и статус подписки используются только для работы сервиса, улучшения опыта и поддержки. Мы не продаём личные данные третьим лицам без разрешения."
+      data-ja="当社はプライバシーを尊重します。基本的な技術情報や会員ステータスは、サービスの提供・改善およびサポートのためにのみ使用され、許可なく第三者に販売することはありません。"
+      data-zh="我们尊重您的隐私。基本技术信息和会员状态仅用于运营服务、改善体验和提供支持，未经许可不会将个人数据出售给第三方。"
+      data-id="Kami menghormati privasi Anda. Informasi teknis dasar dan status keanggotaan hanya digunakan untuk mengoperasikan layanan, meningkatkan pengalaman, dan memberikan dukungan. Kami tidak menjual data pribadi kepada pihak ketiga tanpa izin."
+      data-tr="Gizliliğinize saygı duyuyoruz. Temel teknik bilgiler ve üyelik durumu yalnızca hizmeti yürütmek, deneyimi iyileştirmek ve destek sağlamak için kullanılır. Kişisel veriler izinsiz olarak üçüncü taraflara satılmaz.">We respect your privacy. Basic technical details and membership status are used only to operate the service, improve user experience, and provide support. We do not sell user personal data to third parties without permission.</p>
 
-    <h2 data-en="Terms &amp; Conditions" data-hi="नियम और शर्तें" data-pa="ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ" data-te="నిబంధనలు &amp; షరతులు">Terms &amp; Conditions</h2>
-    <p data-en="Users must comply with applicable local laws in their country while using the app and website. The app and its content are provided for personal reading and entertainment, and unauthorized copying or republication is not permitted."
-       data-hi="ऐप और वेबसाइट का उपयोग करते समय यूज़र्स को अपने देश के लागू स्थानीय नियमों का पालन करना होगा। सामग्री केवल व्यक्तिगत पढ़ने और मनोरंजन के लिए है, बिना अनुमति नकल या दोबारा प्रकाशन मान्य नहीं है।"
-       data-pa="ਐਪ ਅਤੇ ਵੈੱਬਸਾਈਟ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਸਮੇਂ ਯੂਜ਼ਰਜ਼ ਨੂੰ ਆਪਣੇ ਦੇਸ਼ ਦੇ ਲਾਗੂ ਸਥਾਨਕ ਨਿਯਮਾਂ ਦੀ ਪਾਲਣਾ ਕਰਨੀ ਹੋਵੇਗੀ। ਸਮੱਗਰੀ ਸਿਰਫ਼ ਨਿੱਜੀ ਪੜ੍ਹਨ ਅਤੇ ਮਨੋਰੰਜਨ ਲਈ ਹੈ, ਬਿਨਾਂ ਇਜਾਜ਼ਤ ਨਕਲ ਮਨਜ਼ੂਰ ਨਹੀਂ।"
-       data-te="యాప్ మరియు వెబ్‌సైట్ ఉపయోగిస్తున్నప్పుడు వినియోగదారులు తమ దేశంలోని వర్తించే స్థానిక చట్టాలను పాటించాలి. కంటెంట్ వ్యక్తిగత పఠనం మరియు వినోదం కోసం మాత్రమే.">Users must comply with applicable local laws in their country while using the app and website. The app and its content are provided for personal reading and entertainment, and unauthorized copying or republication is not permitted.</p>
-
-    <h2 data-en="Refund &amp; Cancellation Policy" data-hi="रिफंड और कैंसिलेशन नीति" data-pa="ਰਿਫੰਡ ਅਤੇ ਕੈਂਸਲੇਸ਼ਨ ਨੀਤੀ" data-te="రీఫండ్ &amp; రద్దు విధానం">Refund &amp; Cancellation Policy</h2>
-    <p data-en="Cancellation and refund terms for digital subscriptions and in-app plans follow applicable platform rules and payment terms. For assistance, please contact us using the details below."
-       data-hi="डिजिटल सब्सक्रिप्शन और इन-ऐप प्लान के लिए कैंसिलेशन और रिफंड की शर्तें लागू प्लेटफॉर्म नियमों और भुगतान शर्तों के अनुसार होती हैं। सहायता के लिए नीचे संपर्क करें।"
-       data-pa="ਡਿਜੀਟਲ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਅਤੇ ਇਨ-ਐਪ ਪਲਾਨ ਲਈ ਕੈਂਸਲੇਸ਼ਨ ਅਤੇ ਰਿਫੰਡ ਦੀਆਂ ਸ਼ਰਤਾਂ ਲਾਗੂ ਪਲੇਟਫਾਰਮ ਨਿਯਮਾਂ ਅਤੇ ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ ਅਨੁਸਾਰ ਹੁੰਦੀਆਂ ਹਨ। ਮਦਦ ਲਈ ਹੇਠਾਂ ਸੰਪਰਕ ਕਰੋ।"
-       data-te="డిజిటల్ సబ్‌స్క్రిప్షన్‌లు మరియు యాప్‌లోని ప్లాన్‌ల రద్దు మరియు రీఫండ్ నియమాలు వర్తించే ప్లాట్‌ఫామ్ నియమాల ప్రకారం ఉంటాయి. సహాయం కోసం క్రింద సంప్రదించండి.">Cancellation and refund terms for digital subscriptions and in-app plans follow applicable platform rules and payment terms. For assistance, please contact us using the details below.</p>
-
-    <h2>Contact Us</h2>
-    <p>App Name: Dil Ki Baat<br />Support Email: Rk00ansari@gmail.com</p>
-
-    <footer>&copy; 2026 Dil Ki Baat. All rights reserved.</footer>
-  </div>
-
-  <script>
-    function switchLang(lang) {
-      var els = document.querySelectorAll("[data-en]");
-      for (var i = 0; i < els.length; i++) {
-        var val = els[i].getAttribute("data-" + lang);
-        if (val) {
-          els[i].textContent = val;
-        }
-      }
-    }
-  </script>
-</body>
-</html>
+    <h2
+      data-en="Terms &amp; Conditions"
+      data-hi="नियम और शर्तें"
+      data-bn="নিয়ম ও শর্তাবলী"
+      data-mr="अटी आणि शर्ती"
+      data-te="నిబంధనలు &amp; షరతులు"
+      data-ta="விதிமுறைகள் &amp; நிபந்தனைகள்"
+      data-gu="નિયમો અને શરતો"
+      data-kn="ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು"
+      data-ml="നിബന്ധനകളും വ്യവസ്ഥകളും"
+      data-pa="ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ"
+      data-or="ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ"
+      data-as="নিয়ম আৰু চৰ্তসমূহ"
+      data-ur="شرائط و ضوابط"
+      data-ar="الشروط والأحكام"
+      
